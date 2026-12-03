@@ -664,6 +664,13 @@ def build():
     (DIST / "404.html").write_text(tpl("404.html", icon_links=icon_links, css_url=css_url), encoding="utf-8")
 
     head_links = f'<link rel="stylesheet" href="{css_url}">'
+    ga = site.get("ga_id", "")
+    if ga:  # Google Analytics 4: visits and the clicks site.js reports (owner, 2026-12-03)
+        assert re.fullmatch(r"G-[A-Z0-9]{4,20}", ga), f"data/site.json ga_id looks wrong: {ga}"
+        head_links += (f'\n<script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script>\n'
+                       "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}"
+                       "gtag('js',new Date());var gaPage=location.origin+'/'+(location.hash.slice(1)||'home');gtag('set',{page_location:gaPage});"
+                       f"gtag('config','{ga}',{{page_location:gaPage}});</script>")
     page = tpl("layout.html", **common,
                site_url=SITE_URL, icon_links=icon_links,
                head_links=head_links,
@@ -671,6 +678,7 @@ def build():
                mascot_pop=mascot("p", 'class="pmasc"', 'aria-hidden="true"',
                                  neck=(TPL / "partials/mascot-bowtie.svg").read_text(encoding="utf-8")),
                socials_footer=socials(site, "lite"),
+               ga_note=(" This website counts visits and clicks with Google Analytics." if ga else ""),
                designer=(f'<a href="{attr(site["designer_url"])}">Muhammad Aqib Khan</a>'
                          if site.get("designer_url") else "Muhammad Aqib Khan"),
                source=esc(data["source"]),

@@ -101,6 +101,19 @@
     }, {threshold: 0.15}).observe(byId('site-footer'));
   }
 
+  /* ---------- visit counting (Google Analytics; does nothing when it is not set up) ---------- */
+  function track(name, params) { try { if (window.gtag) window.gtag('event', name, params || {}); } catch (e) {} }
+  function pageName(el) { var p = el && el.closest ? el.closest('.page') : null; return p ? p.id.replace(/^p-/, '') : 'footer'; }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href'), where = pageName(a), label = (a.querySelector('.apopen') || a).textContent.trim().slice(0, 80);
+    if (a.closest('.apply')) track('apply_click', {page: where, button: label, link_url: href});
+    else if (/wa\.me\//.test(href)) track('whatsapp_click', {page: where});
+    else if (/sub_confirmation/.test(href)) track('subscribe_click', {page: where});
+    else if (a.closest('.follow, .socbtns') || a.id === 'ytgo' || a.closest('#ytpop')) track('follow_click', {page: where, channel: label});
+  }, true);
+
   /* ---------- pages: one section per address (#home, #uni-sejong-masters, ...) ---------- */
   var current = null;
   function show(name, initial) {
@@ -122,6 +135,12 @@
     }
     resetReveal(page);
     setTimeout(reveal, 30);
+    var h1 = page.querySelector('h1'), crumb = page.querySelectorAll('.crumb a, .crumb span');  // each address counts as its own page, e.g. /uni-kaist-masters
+    var title = name === 'home' ? 'Home' : crumb.length ? [].map.call(crumb, function (c) { return c.textContent.trim(); }).join(' > ') : (h1 ? h1.textContent.trim() : name);
+    // every later event carries this address too. Google's tag also sends one page view of "/" when a visit starts,
+    // so in the reports "/" counts visits started and /<address> counts the pages people saw.
+    try { if (window.gtag) window.gtag('set', {page_location: location.origin + '/' + name, page_title: title}); } catch (e) {}
+    track('page_view');
   }
   function fromHash() { return (location.hash || '').replace(/^#/, '') || 'home'; }
   document.addEventListener('click', function (e) {
@@ -185,7 +204,11 @@
         li.appendChild(a); list.appendChild(li);
       });
     }
-    box.addEventListener('input', show);
+    var sent = '', timer;  // what students search for, once they stop typing
+    box.addEventListener('input', function () {
+      show(); clearTimeout(timer);
+      timer = setTimeout(function () { var q = box.value.trim().toLowerCase(); if (q.length > 2 && q !== sent) { sent = q; track('search', {search_term: q, results: find(q).length}); } }, 1500);
+    });
     box.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { var first = list.querySelector('a'); if (first) first.click(); }
       if (e.key === 'Escape') { box.value = ''; show(); }
@@ -206,6 +229,7 @@
     e.preventDefault();
     stopVideos();  // one video at a time
     var f = document.createElement('iframe');
+    track('video_play', {video_id: a.getAttribute('data-yt'), page: pageName(a)});
     f.src = 'https://www.youtube-nocookie.com/embed/' + a.getAttribute('data-yt') + '?autoplay=1&rel=0&playsinline=1';
     f.title = (a.getAttribute('aria-label') || 'Video').replace(/^Play video: /, '');
     f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');

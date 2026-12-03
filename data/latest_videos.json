@@ -3,43 +3,40 @@
   "hidden": [
     "UcklED6VzQk"
   ],
-  "replaced_by": {
-    "uMg7hQPDkKw": "Fq2gaxPoaKY"
-  },
   "thumbnail_sources": {
-    "-A8HDvXoHb8": "203cf80ce9c89c55",
-    "-X2pPkjZmFY": "3652d74855423b8c",
-    "07n8736D1to": "bd68994f2128cde9",
-    "168JfjgCzhk": "1a11fb665497658c",
     "49ceQz0YGak": "8054585e81486aa2",
-    "6RyQth1PRvM": "f4dcae6bc84ec501",
-    "9XHyhn6mnRo": "6d7928239ec7537c",
-    "Fq2gaxPoaKY": "1844e53d5e2d74b3",
     "G0jr0b2E2dE": "ff84b56bf31fc7f6",
-    "GEnPHvHTO_E": "061875901e013456",
     "GvIeX_74TwY": "ce42dc7cdc6fb9ac",
     "JNg7wtWep3E": "d626c335a81c24e7",
-    "J_6gBS0p7fM": "9a30bf869f4963af",
     "JgvKaUbk4eo": "e3a09f42a1d763a0",
-    "K8XxCSg8vNk": "06bac98ebbeba117",
     "KtlXp7r9gZ0": "076203d14d5f7f87",
     "Q1OfYyfcPF8": "c196a93041bc8cdc",
     "Q413ETGgd9I": "e404536816abc81d",
-    "SJWvX6Am_nM": "ef6e6a909a32f2b9",
     "SqUvwsoplV0": "1837e88634e828f0",
     "T5EWk6QQUks": "9eb2f2ce713a51bf",
     "TxujVIkWmKc": "09e9ddd5c20d87af",
     "UcklED6VzQk": "b0545336a701d5fd",
     "dbB_bHtg6wY": "bdc81d18a8ad1ef9",
     "dpfO9lEAxfA": "0177d28be3ec8fa7",
-    "dyNqGglzCuE": "0ff385ac3b61eb40",
     "g73ADPmiJl8": "4d1c2547327d8e82",
     "jqQsgEOPE1s": "dbe48f5ea31086bc",
     "kjMeEQlve84": "7df14beee1ad075d",
+    "uMg7hQPDkKw": "1844e53d5e2d74b3",
+    "-A8HDvXoHb8": "203cf80ce9c89c55",
+    "-X2pPkjZmFY": "3652d74855423b8c",
+    "07n8736D1to": "bd68994f2128cde9",
+    "168JfjgCzhk": "1a11fb665497658c",
+    "6RyQth1PRvM": "f4dcae6bc84ec501",
+    "9XHyhn6mnRo": "6d7928239ec7537c",
+    "Fq2gaxPoaKY": "1844e53d5e2d74b3",
+    "GEnPHvHTO_E": "061875901e013456",
+    "J_6gBS0p7fM": "9a30bf869f4963af",
+    "K8XxCSg8vNk": "06bac98ebbeba117",
+    "SJWvX6Am_nM": "ef6e6a909a32f2b9",
+    "dyNqGglzCuE": "0ff385ac3b61eb40",
     "peEbVAq2rQM": "b75c37544ee6e05c",
     "rBnBKqmItU4": "338608ba62866e36",
-    "svCSeYio9C4": "bced742cefde7a15",
-    "uMg7hQPDkKw": "1844e53d5e2d74b3"
+    "svCSeYio9C4": "bced742cefde7a15"
   },
   "videos": [
     {
@@ -284,5 +281,8 @@
       "title": "Cost Breakdown: KDU, CKU, KBU & Songgok",
       "description": "What does it actually cost to study at KUAC’s partner universities in South Korea? In this video I go through all four — Kyungdong University Global, Catholic Kwandong University, Korean Bible University and Songgok University — with the full breakdown for each."
     }
-  ]
+  ],
+  "replaced_by": {
+    "uMg7hQPDkKw": "Fq2gaxPoaKY"
+  }
 }
