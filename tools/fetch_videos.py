@@ -19,6 +19,10 @@ Cleaning, as the owner asked (2026-11-16):
   when its description links a (non-Short) video (youtu.be/<id> or
   watch?v=<id>). Any other video can be hidden by hand: "hidden" in data/latest_videos.json,
   a list of video ids.
+- videos in the owner's "not for the website" playlists are not shown (owner, 2026-12-05: fun
+  videos such as a Seoul trip go in a playlist). Playlist ids go in "skip_playlists" in
+  data/latest_videos.json; every run adds their videos to "hidden". If such a playlist cannot be
+  read, no new video is added that night, so nothing slips through; it is tried again next run.
 - thumbnails are checked every run; a cover changed on YouTube replaces the old one,
   for the hand-written videos too.
 - descriptions: only the opening paragraph, cut to a short summary of whole sentences.
@@ -148,6 +152,34 @@ def from_feed():
     return out
 
 
+def playlist_ids(pid):
+    """Video ids in one playlist, from its public feed and its page together (the feed can lag behind
+    a new upload, and the page can be blocked). Raises only when neither can be read."""
+    import time
+    ids, ok = set(), False
+    for attempt in range(3):
+        try:
+            root = ET.fromstring(get(f"https://www.youtube.com/feeds/videos.xml?playlist_id={pid}"))
+            ids |= {e.text for e in root.iter("{http://www.youtube.com/xml/schemas/2015}videoId")}
+            ok = True
+            break
+        except Exception as err:
+            print(f"  playlist {pid} feed try {attempt + 1}: {err}")
+            time.sleep(10)
+    try:
+        page = get(f"https://www.youtube.com/playlist?list={pid}").decode("utf-8", "replace")
+        found = set(re.findall(r'"playlistVideoRenderer":\{"videoId":"([\w-]{11})"', page))
+        found |= set(re.findall(r'"videoId":"([\w-]{11})"[^{}]{0,200}?"playlistId":"' + re.escape(pid) + '"', page))
+        if found or ('"type":"ERROR"' not in page and "<title>" in page):
+            ids |= found
+            ok = True
+    except Exception as err:
+        print(f"  playlist {pid} page: {err}")
+    if not ok:
+        raise RuntimeError("neither the feed nor the page could be read")
+    return ids
+
+
 def ids_from_pages():
     """Video ids from the channel's Videos and Shorts tabs, as fallback when the feed is down."""
     found = []
@@ -268,10 +300,23 @@ def main(dry_run=False):
                 items.append(v)
         print(f"Channel pages: {len(items)} videos to check")
 
+    hidden = list(store.get("hidden", []))
+    skip_ok = True
+    for pid in store.get("skip_playlists", []):  # the owner's "not for the website" playlists
+        try:
+            ids = playlist_ids(pid)
+            print(f"  playlist {pid}: {len(ids)} videos kept off the website")
+            hidden += sorted(i for i in ids if i not in hidden)
+        except Exception as err:
+            skip_ok = False
+            print(f"  playlist {pid} not readable ({err}): no new videos added this run")
+
     added = updated = 0
     for it in items:
         if it["id"] in hand_written:
             continue
+        if not skip_ok and it["id"] not in known:
+            continue  # it might be in a playlist we could not read
         v = {"id": it["id"], "url": it["url"], "published": it["published"],
              "youtube_title": it["title_raw"], "youtube_description": it["description_raw"]}
         if it.get("pending"):
@@ -303,7 +348,8 @@ def main(dry_run=False):
         v.pop("clip_of", None)
         if clip_of(v, short_ids):
             v["clip_of"] = clip_of(v, short_ids)  # hidden on the website
-    store = {"overrides": store["overrides"], "hidden": store.get("hidden", []),
+    store = {"overrides": store["overrides"], "hidden": hidden,
+             "skip_playlists": store.get("skip_playlists", []),
              "replaced_by": store.get("replaced_by", {}),
              "thumbnail_sources": dict(sorted(sources.items()))}
     store["videos"] = sorted(known.values(), key=lambda v: (v["published"], v["id"]), reverse=True)
