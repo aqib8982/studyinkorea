@@ -865,6 +865,31 @@ footer.ft{padding:64px 0 0}
 .vcard.short .vact{flex-wrap:nowrap;white-space:nowrap}
 @media (max-width:700px){.vcard.short .vact{font-size:12.5px;gap:0 10px}.vcard.short b{font-size:14px}}
 
+/* ---------- Shorts: one sliding line (owner, 2026-12-14) ---------- */
+.rowhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:30px 0 14px}
+.vblock>.rowhead:first-child{margin-top:0}
+.rowhead .vrow{margin:0}
+.rowhead .vsh.vrow{justify-content:flex-start}
+#p-videos .rowhead{margin-top:48px}
+.snav{display:flex;align-items:center;gap:8px;flex:none}
+.snav[hidden]{display:none}
+.scount{font-size:14px;color:var(--muted);margin-right:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sar{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-size:26px;line-height:1;padding:0 0 3px;cursor:pointer;display:grid;place-items:center;transition:background .15s,color .15s,opacity .15s}
+.sar:hover:not(:disabled){background:var(--navy);color:#fff}
+.sar:disabled{opacity:.35;cursor:default}
+.shelf{display:flex;overflow-x:auto;gap:14px;scroll-snap-type:x mandatory;scroll-padding:0 2px;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.shelf::-webkit-scrollbar{display:none}
+.shelf>div{flex:0 0 calc((100% - 5*14px)/5.4);scroll-snap-align:start}
+.vsh+.shelf{margin-top:0}
+@media (max-width:1000px){.shelf>div{flex-basis:calc((100% - 3*14px)/3.4)}}
+@media (max-width:700px){
+  .shelf{gap:10px}
+  .shelf>div{flex-basis:44%}
+  .scount{display:none}
+  .rowhead{margin:26px 0 12px}
+}
+#p-videos .vsh.vrow{justify-content:flex-start}
+
 /* university logos (generated from data/programs.json) */
 .lg-tongmyong{aspect-ratio:420/128;background-image:url(../assets/logos/tongmyong.b8edf452bd.png);background-image:image-set(url(../assets/logos/tongmyong.698d48471f.webp) type("image/webp"),url(../assets/logos/tongmyong.b8edf452bd.png) type("image/png"))}
 .lg-dong-a{aspect-ratio:420/116;background-image:url(../assets/logos/dong-a.23d16d0d65.png);background-image:image-set(url(../assets/logos/dong-a.9aede9d8ce.webp) type("image/webp"),url(../assets/logos/dong-a.23d16d0d65.png) type("image/png"))}
