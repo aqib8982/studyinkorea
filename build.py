@@ -486,28 +486,60 @@ def video_card(v, thumbs, extra="", details=False):
             f'<a href="{SUBSCRIBE}">Subscribe</a></span></div>')
 
 
-def video_cards(site, thumbs):
-    """Home: the first two "start here" videos large, then the rest of them, then the newest uploads."""
+HOME_SHORTS = 6      # Shorts row on Home (owner chose "Option A", 2026-12-14)
+HOME_LONG = 3        # long videos under it on Home
+PAGE_SHORTS = 12     # Shorts row on the Videos page
+
+
+def is_short(v):
+    return "/shorts/" in v["url"]
+
+
+def short_card(v, tall):
+    """A Short: an upright 9:16 card with the owner's own cover; it plays upright in place too."""
+    return (f'<div class="vcard short"><a class="vthumb" href="{attr(v["url"])}" data-yt="{attr(v["id"])}" '
+            f'aria-label="Play Short: {attr(v["title"])}">{tall(v["id"])}'
+            f'<span class="sbadge" aria-hidden="true">Short</span><i class="vplay" aria-hidden="true"></i></a>'
+            f'<b>{esc(v["title"])}</b>'
+            f'<span class="vact"><a href="{attr(v["url"])}">Comment</a><a href="{SUBSCRIBE}">Subscribe</a></span></div>')
+
+
+def split_videos(site):
+    """Shorts and long videos, each in the owner's "start here" order first, then newest first."""
     top = featured(site)
     seen = {v["id"] for v in top}
     rest = [v for i, v in all_videos(site).items() if i not in seen and v["published"]]
     rest.sort(key=lambda v: v["published"], reverse=True)
-    cards = (top + rest)[:HOME_CARDS]
-    return "\n".join("      " + video_card(v, thumbs, " big" if k < 2 else "") for k, v in enumerate(cards))
+    older = [v for i, v in all_videos(site).items() if i not in seen and not v["published"]]  # hand-written
+    ordered = top + rest + older
+    return [v for v in ordered if is_short(v)], [v for v in ordered if not is_short(v)]
 
 
-def latest_section(site, thumbs):
+def shorts_row(shorts, tall, label, tag="h3", cls="vrow"):
+    return (f'<{tag} class="{cls}"><i class="ytic" aria-hidden="true"></i>{label}</{tag}>\n'
+            f'<div class="shelf" role="list">' + "".join(f'<div role="listitem">{short_card(v, tall)}</div>' for v in shorts) + '</div>')
+
+
+def video_cards(site, thumbs, tall):
+    """Home: a row of Shorts (upright), then the long videos (wide)."""
+    shorts, longs = split_videos(site)
+    out = [shorts_row(shorts[:HOME_SHORTS], tall, "Shorts")] if shorts else []
+    if longs:
+        out.append('<h3 class="vrow"><i class="ytic" aria-hidden="true"></i>Long videos</h3>\n<div class="vgrid long">'
+                   + "\n".join("      " + video_card(v, thumbs) for v in longs[:HOME_LONG]) + "\n    </div>")
+    return "\n".join(out)
+
+
+def latest_section(site, thumbs, tall):
+    """Videos page: all Shorts in a row (the owner's picks first), then the long videos with details."""
+    shorts, longs = split_videos(site)
     out = []
-    top = featured(site)
-    if top:
-        out.append('  <h2 class="vsh">Start here</h2>\n  <div class="lvgrid two">\n'
-                   + "\n".join("    " + video_card(v, thumbs, " lv", True) for v in top) + "\n  </div>")
-    seen = {v["id"] for v in top}
-    newest = [v for v in site["latest"] if v["id"] not in seen][:LATEST_ON_PAGE]
-    if newest:
-        vids = all_videos(site)
-        out.append('  <h2 class="vsh">Latest videos</h2>\n  <div class="lvgrid">\n'
-                   + "\n".join("    " + video_card(vids[v["id"]], thumbs, " lv", True) for v in newest) + "\n  </div>")
+    if shorts:
+        out.append(shorts_row(shorts[:PAGE_SHORTS], tall, "Shorts", "h2", "vsh vrow"))
+    longs = [v for v in longs if v["published"] or v["id"] in site.get("featured", [])][:LATEST_ON_PAGE]
+    if longs:
+        out.append('  <h2 class="vsh vrow"><i class="ytic" aria-hidden="true"></i>Long videos</h2>\n  <div class="lvgrid two">\n'
+                   + "\n".join("    " + video_card(v, thumbs, " lv", True) for v in longs) + "\n  </div>")
     if out:
         out.append('  <h2 class="vsh">Video guides</h2>')
     return "\n".join(out)
@@ -599,6 +631,11 @@ def build():
     def thumbs(v):
         return A.picture(f"thumbs/{v['youtube_id']}", "jpg", alt="", extra='loading="lazy" onerror="this.remove()"')
 
+    def tall(vid):  # upright Short cover; the wide one, centred, until the nightly job has made it
+        if f"thumbs/{vid}-v.jpg" in A.manifest:
+            return A.picture(f"thumbs/{vid}-v", "jpg", alt="", extra='loading="lazy" onerror="this.remove()"')
+        return thumbs({"youtube_id": vid})
+
     portrait = A.picture("photos/portrait", "jpg", alt="Portrait of Muhammad Aqib Khan in a navy suit", cls="me")
     contact_photo = A.picture(f"photos/{site['contact_photo']}", "jpg", alt="Muhammad Aqib Khan", cls="ava")
 
@@ -620,7 +657,7 @@ def build():
             n_unis=len(data["universities"]), n_courses=n_courses, intake=esc(data["intake"]),
             uni_tiles_home="".join(uni_tile(u) for u in data["universities"]),
             degree_tiles=degree_tiles(data), portrait=portrait,
-            video_cards=video_cards(site, thumbs), socials_lite=socials(site, "lite")),
+            video_cards=video_cards(site, thumbs, tall), socials_lite=socials(site, "lite")),
         tpl("universities.html", uni_tiles="".join(uni_tile(u) for u in data["universities"])),
         tpl("degrees.html", degree_tiles=degree_tiles(data)),
         tpl("courses.html", city_chips=city_chips(data), course_rows=course_rows(data)),
@@ -633,7 +670,7 @@ def build():
         pages.append(page_degree(data, key, label))
     pages.append(tpl("videos.html", **common, video_buttons="".join(
         f'<a href="{attr(v["url"])}">{esc(v["title"])}</a>' for v in site["videos"]),
-        latest_section=latest_section(site, thumbs),
+        latest_section=latest_section(site, thumbs, tall),
         video_articles=video_articles(site)))
     pages.append((TPL / "basics.html").read_text(encoding="utf-8"))
     pages.append(page_guides(G))

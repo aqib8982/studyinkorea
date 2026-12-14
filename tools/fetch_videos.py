@@ -23,6 +23,7 @@ Cleaning, as the owner asked (2026-11-16):
   videos such as a Seoul trip go in a playlist). Playlist ids go in "skip_playlists" in
   data/latest_videos.json; every run adds their videos to "hidden". If such a playlist cannot be
   read, no new video is added that night, so nothing slips through; it is tried again next run.
+- Shorts also get an upright cover, <id>-v (see tall_cover).
 - thumbnails are checked every run; a cover changed on YouTube replaces the old one,
   for the hand-written videos too.
 - descriptions: only the opening paragraph, cut to a short summary of whole sentences.
@@ -253,6 +254,51 @@ def thumbnail(vid, sources):
     return True
 
 
+def tall_cover(vid, sources):
+    """Shorts only (owner, 2026-12-14): an upright 9:16 cover, <id>-v.jpg/.webp (360 x 640), for the
+    Shorts row. YouTube's wide image of a Short is the owner's upright cover in the middle with blurred
+    sides, so the middle strip is cut out of the largest wide image. Checked every run, like thumbnail()."""
+    import hashlib
+    key = f"{vid}-v"
+    jpg, webp = THUMBS / f"{key}.jpg", THUMBS / f"{key}.webp"
+    raw = None
+    for name in ("maxresdefault", "sddefault", "hqdefault"):
+        try:
+            raw = get(f"https://i.ytimg.com/vi/{vid}/{name}.jpg")
+            break
+        except Exception as err:
+            last = err
+    if raw is None:
+        print(f"  tall cover for {vid} not checked: {last}")
+        return
+    mark = hashlib.sha256(raw).hexdigest()[:16]
+    if sources.get(key) == mark and jpg.exists() and webp.exists():
+        return
+    try:
+        from PIL import Image
+        import io
+        im = Image.open(io.BytesIO(raw)).convert("RGB")
+    except Exception as err:
+        print(f"  tall cover for {vid} not saved: {err}")
+        return
+    w, h = im.size
+    if w * 3 == h * 4:  # sddefault and hqdefault are 4:3 with black bars around a 16:9 picture
+        top = (h - w * 9 // 16) // 2
+        im = im.crop((0, top, w, top + w * 9 // 16))
+        w, h = im.size
+    cw = round(h * 9 / 16)
+    x = (w - cw) // 2
+    im = im.crop((x, 0, x + cw, h)).resize((360, 640), Image.LANCZOS)
+    print(f"  tall cover {'new' if key not in sources else 'updated'}: {vid}")
+    im.save(jpg, "JPEG", quality=84, optimize=True, progressive=True)
+    im.save(webp, "WEBP", quality=80, method=6)
+    man = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    for f in (jpg, webp):
+        man[f"thumbs/{f.name}"] = list(im.size)
+    MANIFEST.write_text(json.dumps(man, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    sources[key] = mark
+
+
 def clip_of(v, short_ids):
     """A Short cut from a long video says so by linking that video in its description
     ("Full video ... youtu.be/<id>"). Such clips are not shown on the website (owner,
@@ -341,6 +387,8 @@ def main(dry_run=False):
             known.pop(vid)  # no thumbnail yet: leave it for the next run
     short_ids = {vid for vid, v in known.items() if "/shorts/" in v["url"]}
     short_ids |= {v["youtube_id"] for v in site["videos"] if "/shorts/" in v.get("url", "")}
+    for vid in sorted(short_ids):  # upright covers for the Shorts row
+        tall_cover(vid, sources)
     for v in known.values():  # clean every video with the current rules
         v["title"] = clean_title(v.get("youtube_title", v.get("title", "")))
         v["title"] = v["title"] or tidy(HASHTAG.sub("", EMOJI.sub("", v.get("youtube_title", ""))))
