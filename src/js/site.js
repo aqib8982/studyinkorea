@@ -43,7 +43,7 @@
 
   /* ---------- reveal on scroll (content stays visible if this cannot run) ---------- */
   var REVEAL = '.band .wrap > h2, .band .wrap > .kick, .band .wrap > .bsub, .band .wrap > .subh, .bhead, .hwc, .hownote, ' +
-    '.steps li, .req, .vcard, .ctcard, .searchbar, .about .wrap > *, .tiles > .tile, .page > .wrap > .uni, .vid, .card, ' +
+    '.steps li, .req, .vcard:not(.short), .shelf, .ctcard, .searchbar, .about .wrap > *, .tiles > .tile, .page > .wrap > .uni, .vid, .card, ' +
     '.cities > div, .cbox';
   var io = null;
   function revealed(el) {
@@ -135,6 +135,7 @@
     }
     resetReveal(page);
     setTimeout(reveal, 30);
+    setTimeout(updateShelves, 40);  // sizes are known only once the page is shown
     var h1 = page.querySelector('h1'), crumb = page.querySelectorAll('.crumb a, .crumb span');  // each address counts as its own page, e.g. /uni-kaist-masters
     var title = name === 'home' ? 'Home' : crumb.length ? [].map.call(crumb, function (c) { return c.textContent.trim(); }).join(' > ') : (h1 ? h1.textContent.trim() : name);
     // every later event carries this address too. Google's tag also sends one page view of "/" when a visit starts,
@@ -217,6 +218,37 @@
     list.addEventListener('click', function (e) { if (e.target.closest('a')) { box.value = ''; setTimeout(show, 0); } });
     });
   })();
+
+  /* ---------- Shorts: one sliding line with arrow buttons and a "1-5 of 11" count ---------- */
+  $('.shelf').forEach(function (shelf) {
+    var head = shelf.previousElementSibling, nav = head && head.querySelector('.snav');
+    if (!nav) return;
+    var count = nav.querySelector('.scount'), btns = nav.querySelectorAll('.sar'), items = shelf.children;
+    function update() {
+      var box = shelf.getBoundingClientRect(), first = 0, last = 0;
+      for (var i = 0; i < items.length; i++) {
+        var r = items[i].getBoundingClientRect();
+        if (r.left >= box.left - 2 && !first) first = i + 1;
+        if (r.right <= box.right + 2) last = i + 1;
+      }
+      var all = first <= 1 && last >= items.length;
+      nav.hidden = all;
+      count.textContent = first + '\u2013' + last + ' of ' + items.length;
+      btns[0].disabled = shelf.scrollLeft <= 2;
+      btns[1].disabled = shelf.scrollLeft + shelf.clientWidth >= shelf.scrollWidth - 2;
+    }
+    [].forEach.call(btns, function (b) {
+      b.addEventListener('click', function () {
+        var step = Math.max(shelf.clientWidth - 60, 150) * +b.getAttribute('data-dir');
+        shelf.scrollBy({left: step, behavior: reduceMotion ? 'auto' : 'smooth'});
+      });
+    });
+    var t; shelf.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(update, 60); }, {passive: true});
+    addEventListener('resize', update);
+    shelf.update = update;
+    update();
+  });
+  function updateShelves() { $('.page.on .shelf').forEach(function (s) { if (s.update) s.update(); }); }
 
   /* ---------- videos play in place: the cover becomes YouTube's player on click ---------- */
   // The player loads only when asked, so pages stay fast; a play here counts as a YouTube view.

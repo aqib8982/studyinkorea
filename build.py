@@ -486,9 +486,8 @@ def video_card(v, thumbs, extra="", details=False):
             f'<a href="{SUBSCRIBE}">Subscribe</a></span></div>')
 
 
-HOME_SHORTS = 6      # Shorts row on Home (owner chose "Option A", 2026-12-14)
 HOME_LONG = 3        # long videos under it on Home
-PAGE_SHORTS = 12     # Shorts row on the Videos page
+PAGE_SHORTS = 20     # Shorts in the sliding row, on Home and the Videos page
 
 
 def is_short(v):
@@ -516,14 +515,19 @@ def split_videos(site):
 
 
 def shorts_row(shorts, tall, label, tag="h3", cls="vrow"):
-    return (f'<{tag} class="{cls}"><i class="ytic" aria-hidden="true"></i>{label}</{tag}>\n'
+    """One sliding line (owner, 2026-12-14): swipe on phones, arrow buttons everywhere (site.js shows
+    them and the "1-5 of 11" count); without scripts the row still scrolls sideways."""
+    return (f'<div class="rowhead"><{tag} class="{cls}"><i class="ytic" aria-hidden="true"></i>{label}</{tag}>'
+            f'<div class="snav" hidden><span class="scount" aria-live="polite"></span>'
+            f'<button type="button" class="sar" data-dir="-1" aria-label="Previous Shorts">&#8249;</button>'
+            f'<button type="button" class="sar" data-dir="1" aria-label="Next Shorts">&#8250;</button></div></div>\n'
             f'<div class="shelf" role="list">' + "".join(f'<div role="listitem">{short_card(v, tall)}</div>' for v in shorts) + '</div>')
 
 
 def video_cards(site, thumbs, tall):
     """Home: a row of Shorts (upright), then the long videos (wide)."""
     shorts, longs = split_videos(site)
-    out = [shorts_row(shorts[:HOME_SHORTS], tall, "Shorts")] if shorts else []
+    out = [shorts_row(shorts[:PAGE_SHORTS], tall, "Shorts")] if shorts else []
     if longs:
         out.append('<h3 class="vrow"><i class="ytic" aria-hidden="true"></i>Long videos</h3>\n<div class="vgrid long">'
                    + "\n".join("      " + video_card(v, thumbs) for v in longs[:HOME_LONG]) + "\n    </div>")
