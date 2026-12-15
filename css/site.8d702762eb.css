@@ -890,6 +890,19 @@ footer.ft{padding:64px 0 0}
 }
 #p-videos .vsh.vrow{justify-content:flex-start}
 
+/* ---------- Visa Application Guidance (owner, 2026-12-15) ---------- */
+.gbtns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 4px}
+.gnote{color:var(--red);font-weight:700}
+.gfoot{font-size:15px;color:var(--muted)}
+#p-visa-documents .gtw td:not(:first-child),#p-visa-documents .gtw th:not(:first-child){text-align:center;width:13%}
+@media (max-width:600px){
+  #p-visa-documents .gtw table,#p-tb-test .gtw table{min-width:0}
+  #p-visa-documents .gtw th,#p-visa-documents .gtw td{padding:10px 8px;font-size:14px}
+  #p-visa-documents .gtw th:not(:first-child),#p-visa-documents .gtw td:not(:first-child){width:auto;padding:10px 4px;font-size:12.5px}
+  #p-tb-test .gtw td,#p-tb-test .gtw th{padding:10px}
+  #p-tb-test .gtw td:first-child{width:42%}
+}
+
 /* university logos (generated from data/programs.json) */
 .lg-tongmyong{aspect-ratio:420/128;background-image:url(../assets/logos/tongmyong.b8edf452bd.png);background-image:image-set(url(../assets/logos/tongmyong.698d48471f.webp) type("image/webp"),url(../assets/logos/tongmyong.b8edf452bd.png) type("image/png"))}
 .lg-dong-a{aspect-ratio:420/116;background-image:url(../assets/logos/dong-a.23d16d0d65.png);background-image:image-set(url(../assets/logos/dong-a.9aede9d8ce.webp) type("image/webp"),url(../assets/logos/dong-a.23d16d0d65.png) type("image/png"))}
