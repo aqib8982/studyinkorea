@@ -250,7 +250,7 @@
    "title": "Student visa (D-2)",
    "sub": "The visa for degree students, and what to do after you arrive.",
    "keywords": "visa d-2 d2 d-4 d4 embassy documents arc alien registration card residence permit immigration e-visa evisa online visa embassy track bachelors masters phd",
-   "quick": "<p>Degree students study on a <b>D-2 visa</b>. <b>Bachelor's students</b> apply at the Korean Embassy: the e-visa is not available to them. <b>Master's and PhD students</b> can get an <b>e-visa</b>, applied for only through an authorised Korean university.</p><p>At the Korean Embassy in Pakistan you apply in person, and processing takes <b>at least 8 weeks</b>. Within 90 days of arriving in Korea you must register for an Alien Registration Card. Korean language students usually hold a <b>D-4 visa</b>.</p>",
+   "quick": "<p>Degree students study on a <b>D-2 visa</b>. <b>Bachelor's students</b> apply at the Korean Embassy: the e-visa is not available to them. <b>Master's and PhD students</b> can get an <b>e-visa</b>, applied for only through an authorised Korean university.</p><p>At the Korean Embassy in Pakistan you apply in person, and processing takes <b>at least 8 weeks</b>. Within 90 days of arriving in Korea you must register for an Alien Registration Card. Korean language students usually hold a <b>D-4 visa</b>.</p><p class=\"gbtns\"><a class=\"btn red\" href=\"#visa-documents\">Visa documents from Pakistan</a><a class=\"btn\" href=\"#tb-test\">TB test and medical centres</a></p>",
    "sections": [
     {
      "h": "Embassy visa or e-visa",
@@ -262,8 +262,8 @@
      }
     },
     {
-     "h": "Documents for a D-2 visa at the embassy in Pakistan",
-     "html": "<p>The embassy lists these, along with the application form, a passport valid for at least 6 months and a photo:</p><ul><li>Certificate of admission from the university (original)</li><li>The university's business registration certificate</li><li>Scholarship certificate, for students on a fully funded scholarship</li><li>Your degrees and transcripts, attested by HEC or the related education board, and apostilled</li><li>An English test certificate: IELTS or TOEFL iBT preferred; TOEIC is not accepted</li><li>Bank statements for the last 6 months (see <a href=\"#cost\">Cost</a>)</li><li>A medical certificate and TB test report, for stays of more than 91 days</li></ul><p>The full list for Bachelor's, Master's and PhD, with the police certificate and TB test: <a href=\"#visa-documents\">Visa documents from Pakistan</a>.</p>"
+     "h": "Documents for the embassy in Pakistan",
+     "html": "<p>The full document list for Bachelor's, Master's and PhD, with the police certificate, apostille, bank statements and TB test, is on its own page:</p><p class=\"gbtns\"><a class=\"btn red\" href=\"#visa-documents\">Visa documents from Pakistan</a><a class=\"btn\" href=\"#tb-test\">TB test and medical centres</a></p>"
     },
     {
      "h": "After you arrive",
