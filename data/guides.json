@@ -11,6 +11,11 @@
    "key": "life",
    "title": "Life in Korea",
    "sub": "What life costs and what you can earn."
+  },
+  {
+   "key": "visa",
+   "title": "Visa Application Guidance",
+   "sub": "Documents, TB test and applying at the embassy in Pakistan."
   }
  ],
  "guides": [
@@ -240,16 +245,16 @@
   },
   {
    "slug": "visa",
-   "group": "life",
+   "group": "visa",
    "chip": "Visa",
    "title": "Student visa (D-2)",
    "sub": "The visa for degree students, and what to do after you arrive.",
    "keywords": "visa d-2 d2 d-4 d4 embassy documents arc alien registration card residence permit immigration e-visa evisa online visa embassy track bachelors masters phd",
-   "quick": "<p>Degree students study on a <b>D-2 visa</b>. <b>Bachelor's students</b> apply at the Korean Embassy: the e-visa is not available to them. <b>Master's and PhD students</b> at an accredited university can get an <b>e-visa</b>.</p><p>At the Korean Embassy in Pakistan you apply in person, and processing takes <b>at least 8 weeks</b>. Within 90 days of arriving in Korea you must register for an Alien Registration Card. Korean language students usually hold a <b>D-4 visa</b>.</p>",
+   "quick": "<p>Degree students study on a <b>D-2 visa</b>. <b>Bachelor's students</b> apply at the Korean Embassy: the e-visa is not available to them. <b>Master's and PhD students</b> can get an <b>e-visa</b>, applied for only through an authorised Korean university.</p><p>At the Korean Embassy in Pakistan you apply in person, and processing takes <b>at least 8 weeks</b>. Within 90 days of arriving in Korea you must register for an Alien Registration Card. Korean language students usually hold a <b>D-4 visa</b>.</p>",
    "sections": [
     {
      "h": "Embassy visa or e-visa",
-     "html": "<div class=\"gtw\"><table><thead><tr><th>Degree</th><th>How you get the D-2 visa</th></tr></thead><tbody><tr><td>Bachelor's</td><td>At the Korean Embassy. The e-visa is not available for Bachelor's students.</td></tr><tr><td>Master's and PhD</td><td>E-visa, when the university is accredited.</td></tr></tbody></table></div><p>Korea Immigration Service lists who can get an e-visa. For students, it names only Master's and PhD students at an accredited university:</p>",
+     "html": "<div class=\"gtw\"><table><thead><tr><th>Degree</th><th>How you get the D-2 visa</th></tr></thead><tbody><tr><td>Bachelor's</td><td>At the Korean Embassy. The e-visa is not available for Bachelor's students.</td></tr><tr><td>Master's and PhD</td><td>E-visa, applied for only through an authorised (accredited) Korean university.</td></tr></tbody></table></div><p>Korea Immigration Service lists who can get an e-visa. For students, it names only Master's and PhD students at an accredited university:</p>",
      "figure": {
       "img": "photos/evisa-d2",
       "alt": "Korea Immigration Service e-visa table. Highlighted: International Student (D-2) on Master's degree course or PhD program at accredited university.",
@@ -258,7 +263,7 @@
     },
     {
      "h": "Documents for a D-2 visa at the embassy in Pakistan",
-     "html": "<p>The embassy lists these, along with the application form, a passport valid for at least 6 months and a photo:</p><ul><li>Certificate of admission from the university (original)</li><li>The university's business registration certificate</li><li>Scholarship certificate, if you have one</li><li>Your degrees and transcripts, attested by HEC or the related education board</li><li>An English test certificate: IELTS or TOEFL iBT preferred; TOEIC is not accepted</li><li>Bank statements for the last 6 months (see <a href=\"#cost\">Cost</a>)</li><li>A medical certificate and TB test report, for stays of more than 91 days</li></ul>"
+     "html": "<p>The embassy lists these, along with the application form, a passport valid for at least 6 months and a photo:</p><ul><li>Certificate of admission from the university (original)</li><li>The university's business registration certificate</li><li>Scholarship certificate, for students on a fully funded scholarship</li><li>Your degrees and transcripts, attested by HEC or the related education board, and apostilled</li><li>An English test certificate: IELTS or TOEFL iBT preferred; TOEIC is not accepted</li><li>Bank statements for the last 6 months (see <a href=\"#cost\">Cost</a>)</li><li>A medical certificate and TB test report, for stays of more than 91 days</li></ul><p>The full list for Bachelor's, Master's and PhD, with the police certificate and TB test: <a href=\"#visa-documents\">Visa documents from Pakistan</a>.</p>"
     },
     {
      "h": "After you arrive",
@@ -289,10 +294,11 @@
     }
    ],
    "related": [
-    "cost",
-    "earnings",
-    "check-a-university"
-   ]
+    "visa-documents",
+    "tb-test",
+    "cost"
+   ],
+   "checked": "2026-12-15"
   },
   {
    "slug": "dormitory",
@@ -366,6 +372,79 @@
    ],
    "related": [
     "earnings",
+    "visa"
+   ]
+  },
+  {
+   "slug": "visa-documents",
+   "group": "visa",
+   "chip": "Visa documents",
+   "title": "Visa documents from Pakistan",
+   "sub": "What to bring to the Korean Embassy for a D-2 student visa: Bachelor's, Master's and PhD.",
+   "keywords": "visa documents d-2 d2 embassy islamabad pakistan checklist bachelors masters phd police character certificate pcc bank statement hec attested ielts toefl affidavit visa fee apostille apostilled e-visa",
+   "checked": "2026-12-15",
+   "quick": "<p>Apply <b>in person</b> at the Korean Embassy in Islamabad, Monday to Friday, 9:30 to 11:30 AM. Processing takes <b>at least 8 weeks</b>. The visa fee for a stay of more than 91 days is <b>$60</b> (single entry, non-refundable).</p><p>Besides the embassy's list, bring a <b>Police Character Certificate</b>, and a <b>TB test report</b> from an authorised medical centre.</p><p class=\"gbtns\"><a class=\"btn red\" href=\"https://overseas.mofa.go.kr/pk-en/wpge/m_3159/contents.do\">See required documents</a><a class=\"btn\" href=\"https://overseas.mofa.go.kr/pk-en/brd/m_3158/view.do?seq=731575&page=1\">See authorised medical centres</a></p>",
+   "sections": [
+    {
+     "h": "Documents by degree",
+     "html": "<div class=\"gtw\"><table><thead><tr><th>Document</th><th>Bachelor's</th><th>Master's</th><th>PhD</th></tr></thead><tbody><tr><td>Passport, valid for at least 6 months</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td></tr><tr><td>Visa application form, filled in by you (e-form on visa.go.kr or hikorea.go.kr)</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td></tr><tr><td>1 recent passport-size colour photo</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td></tr><tr><td>Certificate of admission from the university (original)</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td></tr><tr><td>The university's business registration certificate</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td></tr><tr><td>Matric and Intermediate certificates and transcripts, attested by the related education board and apostilled</td><td>&#10003;</td><td>&ndash;</td><td>&ndash;</td></tr><tr><td>Bachelor's degree and transcript, attested by HEC and apostilled</td><td>&ndash;</td><td>&#10003;</td><td>&#10003;</td></tr><tr><td>Master's degree and transcript, attested by HEC and apostilled</td><td>&ndash;</td><td>&ndash;</td><td>&#10003;</td></tr><tr><td>English test certificate: IELTS or TOEFL iBT preferred; TOEIC is not accepted</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td></tr><tr><td>Bank statements for the last 6 months (see below)</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td></tr><tr><td>Scholarship certificate, for students on a fully funded scholarship</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td></tr><tr><td>Medical certificate and TB test report, from an authorised medical centre</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td></tr><tr><td>Police Character Certificate <span class=\"gnote\">*</span></td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td></tr></tbody></table></div><p class=\"gfoot\">Where to get the TB test: <a href=\"#tb-test\">TB test for the Korean visa</a>.</p><p class=\"gfoot\"><b>Apostille:</b> Korea needs your educational documents apostilled, not only attested by HEC or the education board.</p><p class=\"gfoot\"><span class=\"gnote\">*</span> The Police Character Certificate is not on the embassy's D-2 list, but the embassy asks students for it. Get it before you apply.</p><p>Master's and PhD students can get an e-visa instead of applying at the embassy. An e-visa can only be applied for through an authorised Korean university. See <a href=\"#visa\">Student visa (D-2)</a>.</p>"
+    },
+    {
+     "h": "Bank statements",
+     "html": "<ul><li>Bank statements for the <b>last 6 months</b>, with enough money to cover the whole cost of your stay shown on the certificate of admission.</li><li>The money must have been in the account for <b>at least 1 month</b>.</li><li>The statement must be issued <b>no more than 2 weeks</b> before you apply.</li></ul><p>If you cannot support yourself, add one of these along with your own bank statement:</p><ul><li><b>Parents' financial affidavit:</b> copies of your parents' passports, a signed letter saying they will fully support you, their 6-month bank statement with the required balance for the last month, and a birth or family certificate showing your relationship.</li><li><b>Scholarship certificate</b> (fully funded scholarship): it must show your name and the total amount.</li></ul>"
+    },
+    {
+     "h": "At the embassy",
+     "html": "<ul><li>You must submit your application <b>in person</b>.</li><li>Applications and passport returns: Monday to Friday, 9:30 to 11:30 AM. The embassy says these hours can change.</li><li>Processing: at least 8 weeks after the embassy receives your application.</li><li>Visa fee: $60 for a single-entry visa of more than 91 days. It is not refundable.</li><li>The embassy does not have to explain a refusal.</li><li>Address: Block 13, Street 29, Diplomatic Enclave II, G-5/4, Islamabad. Phone: 051-227-9385 to 6.</li></ul><p class=\"gbtns\"><a class=\"btn red\" href=\"https://overseas.mofa.go.kr/pk-en/wpge/m_3159/contents.do\">See required documents</a><a class=\"btn\" href=\"https://overseas.mofa.go.kr/pk-en/brd/m_3158/view.do?seq=731575&page=1\">See authorised medical centres</a></p>"
+    }
+   ],
+   "sources": [
+    {
+     "name": "Embassy of the Republic of Korea in Pakistan: Visa Requirements",
+     "url": "https://overseas.mofa.go.kr/pk-en/wpge/m_3159/contents.do"
+    },
+    {
+     "name": "Embassy of the Republic of Korea in Pakistan: medical centres for long-term visa applicants",
+     "url": "https://overseas.mofa.go.kr/pk-en/brd/m_3158/view.do?seq=731575&page=1"
+    }
+   ],
+   "related": [
+    "tb-test",
+    "visa",
+    "cost"
+   ]
+  },
+  {
+   "slug": "tb-test",
+   "group": "visa",
+   "chip": "TB test",
+   "title": "TB test for the Korean visa",
+   "sub": "Where Pakistani students get the TB test the embassy asks for.",
+   "keywords": "tb test tuberculosis medical certificate medical centre center hospital idc excel labs nayab aziz amc iom alnoor rehman islamabad lahore peshawar karachi visa embassy",
+   "checked": "2026-12-15",
+   "quick": "<p>Since March 2016, Pakistani nationals applying for a visa to stay in Korea for <b>more than 91 days</b> must submit a <b>TB test certificate</b>. Students need it.</p><p>Get the test at one of the embassy's <b>authorised medical centres</b>, on the embassy's own form (Certificate of TB Screening), and hand it in with your visa application.</p><p class=\"gbtns\"><a class=\"btn red\" href=\"https://overseas.mofa.go.kr/pk-en/brd/m_3158/view.do?seq=731575&page=1\">See authorised medical centres</a></p>",
+   "sections": [
+    {
+     "h": "How to get it",
+     "html": "<ol><li>Pick one of the authorised medical centres below.</li><li>Visit the centre and take the test. The cost depends on the centre and the type of test.</li><li>Make sure the result is written on the embassy's form, <b>Certificate of TB Screening</b>. The form is attached to the embassy's notice.</li><li>Submit the certificate with your visa application, together with your medical certificate.</li></ol>"
+    },
+    {
+     "h": "Authorised medical centres",
+     "html": "<div class=\"gtw\"><table><thead><tr><th>Medical centre</th><th>Where</th></tr></thead><tbody><tr><td>Islamabad Diagnostic Centre (IDC)</td><td><b>Islamabad, and all branches in Pakistan</b><br>13-A, Khayal Plaza, Kohistan Road, F-8 Markaz</td></tr><tr><td>Nayab Lab &amp; Diagnostic Centre</td><td><b>Islamabad</b><br>6-Pak Pavillion Plaza, 65-E Fazal-e-Haq Road, Blue Area</td></tr><tr><td>Excel Labs</td><td><b>Islamabad, and all branches in Pakistan</b><br>110, The Reshi Building, Fazal-e-Haq Road, Blue Area</td></tr><tr><td>Aziz Medical Complex (AMC)</td><td><b>Islamabad</b><br>#1, Street 16, Sector F-6/3</td></tr><tr><td>Aziz Medical Complex (AMC)</td><td><b>Lahore</b><br>309-A, Canal Bank West, Tariq Chaudhry Road, near PCSIR-1</td></tr><tr><td>IOM Migration Health Assessment Centre</td><td><b>Islamabad</b><br>Pakland Square Plaza, G-8 Markaz</td></tr><tr><td>Alnoor Diagnostic Centre</td><td><b>Lahore</b><br>680-A Shadman, opposite Fatima Memorial Hospital</td></tr><tr><td>Rehman Medical Institute</td><td><b>Peshawar</b><br>5-B/2, Phase V, Hayatabad</td></tr></tbody></table></div><p><b>Karachi and Sindh:</b> check the authorised centre with the embassy's Karachi office.</p><p class=\"gbtns\"><a class=\"btn red\" href=\"https://overseas.mofa.go.kr/pk-en/brd/m_3158/view.do?seq=731575&page=1\">See authorised medical centres</a><a class=\"btn\" href=\"https://overseas.mofa.go.kr/pk-en/wpge/m_3159/contents.do\">See required documents</a></p>"
+    }
+   ],
+   "sources": [
+    {
+     "name": "Embassy of the Republic of Korea in Pakistan: medical centres for long-term visa applicants (effective 1 January 2025)",
+     "url": "https://overseas.mofa.go.kr/pk-en/brd/m_3158/view.do?seq=731575&page=1"
+    },
+    {
+     "name": "Embassy of the Republic of Korea in Pakistan: Visa Requirements",
+     "url": "https://overseas.mofa.go.kr/pk-en/wpge/m_3159/contents.do"
+    }
+   ],
+   "related": [
+    "visa-documents",
     "visa"
    ]
   }
