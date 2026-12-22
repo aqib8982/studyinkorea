@@ -41,6 +41,20 @@
     passed.forEach(function (it) { list.appendChild(it); });
   });
 
+  // Home: the first 6 universities (open deadlines first), the rest one tap away (all show without scripts).
+  (function () {
+    var grid = document.querySelector('#p-home .ugrid'), btn = byId('unimore');
+    if (!grid || !btn || grid.children.length <= 6) return;
+    var rest = Array.prototype.slice.call(grid.children, 6);
+    rest.forEach(function (t) { t.hidden = true; });
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      rest.forEach(function (t) { t.hidden = false; });
+      btn.parentNode.removeChild(btn);
+      var a = rest[0].querySelector('a') || rest[0]; if (a.focus) a.focus({preventScroll: true});
+    });
+  })();
+
   /* ---------- reveal on scroll (content stays visible if this cannot run) ---------- */
   var REVEAL = '.band .wrap > h2, .band .wrap > .kick, .band .wrap > .bsub, .band .wrap > .subh, .bhead, .hwc, .hownote, ' +
     '.steps li, .req, .vcard:not(.short), .shelf, .ctcard, .searchbar, .about .wrap > *, .tiles > .tile, .page > .wrap > .uni, .vid, .card, ' +
@@ -89,6 +103,15 @@
   /* ---------- YouTube pop-up: closable, back on the next page (it is in every page file), hidden over the footer ---------- */
   var pop = byId('ytpop');
   byId('ytx').addEventListener('click', function () { pop.classList.add('hide'); });
+  // On phones it waits until the visitor scrolls past the first screen, so it never covers the top buttons.
+  if (window.matchMedia && matchMedia('(max-width: 700px)').matches && window.scrollY < innerHeight * 0.8) {
+    pop.classList.add('wait');
+    var popWait = function () {
+      if (window.scrollY < innerHeight * 0.8) return;
+      pop.classList.remove('wait'); window.removeEventListener('scroll', popWait);
+    };
+    window.addEventListener('scroll', popWait, {passive: true});
+  }
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { pop.classList.toggle('atfoot', e.isIntersecting); });
