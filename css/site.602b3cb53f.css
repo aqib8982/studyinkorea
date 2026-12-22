@@ -903,6 +903,13 @@ footer.ft{padding:64px 0 0}
   #p-tb-test .gtw td:first-child{width:42%}
 }
 
+/* Home: "Show all N universities" under the first 6 (2026-12-22) */
+.umore{text-align:center;margin:26px 0 0}
+.umore .btn{font:inherit;font-weight:600;background:#fff;cursor:pointer;min-height:48px}
+.ugrid>[hidden]{display:none}
+/* YouTube pop-up waits on phones until the first screen is scrolled past */
+.ytpop.wait{display:none}
+
 /* university logos (generated from data/programs.json) */
 .lg-tongmyong{aspect-ratio:420/128;background-image:url(../assets/logos/tongmyong.b8edf452bd.png);background-image:image-set(url(../assets/logos/tongmyong.698d48471f.webp) type("image/webp"),url(../assets/logos/tongmyong.b8edf452bd.png) type("image/png"))}
 .lg-dong-a{aspect-ratio:420/116;background-image:url(../assets/logos/dong-a.23d16d0d65.png);background-image:image-set(url(../assets/logos/dong-a.9aede9d8ce.webp) type("image/webp"),url(../assets/logos/dong-a.23d16d0d65.png) type("image/png"))}
