@@ -693,10 +693,6 @@ def build():
         "background_color": "#FFFFFF", "theme_color": "#0C324A",
         "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
                   {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}]}, indent=2), encoding="utf-8")
-    (DIST / "sitemap.xml").write_text(
-        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        f'  <url><loc>{SITE_URL}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod></url>\n</urlset>\n',
-        encoding="utf-8")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n", encoding="utf-8")
     icon_links = ('<link rel="icon" href="/favicon.ico" sizes="32x32">\n'
                   '<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
@@ -710,25 +706,100 @@ def build():
         assert re.fullmatch(r"G-[A-Z0-9]{4,20}", ga), f"data/site.json ga_id looks wrong: {ga}"
         head_links += (f'\n<script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script>\n'
                        "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}"
-                       "gtag('js',new Date());var gaPage=location.origin+'/'+(location.hash.slice(1)||'home');gtag('set',{page_location:gaPage});"
+                       "gtag('js',new Date());var gaPage=location.origin+'/'+(location.pathname.replace(/^\\/|\\/$/g,'')||'home');gtag('set',{page_location:gaPage});"
                        f"gtag('config','{ga}',{{page_location:gaPage}});</script>")
-    page = tpl("layout.html", **common,
-               site_url=SITE_URL, icon_links=icon_links,
-               head_links=head_links,
-               pages="\n".join(pages) + f'\n<script type="application/json" id="qidx">{search_index(data, site, G)}</script>',
-               mascot_pop=mascot("p", 'class="pmasc"', 'aria-hidden="true"',
-                                 neck=(TPL / "partials/mascot-bowtie.svg").read_text(encoding="utf-8")),
-               socials_footer=socials(site, "lite"),
-               ga_note=(" This website counts visits and clicks with Google Analytics." if ga else ""),
-               designer=(f'<a href="{attr(site["designer_url"])}">Muhammad Aqib Khan</a>'
-                         if site.get("designer_url") else "Muhammad Aqib Khan"),
-               source=esc(data["source"]),
-               script=js)
-    # outside links open in a new tab (written into the HTML, so it works without the script)
-    page = re.sub(r'<a ((?:class="[^"]*" )?href="https?://[^"]+")', r'<a \1 target="_blank" rel="noopener"', page)
-    (DIST / "index.html").write_text(page, encoding="utf-8")
-    print(f"Built dist/index.html: {len(pages)} page sections, {n_courses} courses, "
+    qidx = f'<script type="application/json" id="qidx">{search_index(data, site, G)}</script>'
+    layout = tpl("layout.html", **common,
+                 site_url=SITE_URL, icon_links=icon_links,
+                 head_links=head_links,
+                 pages="@@PAGES@@",
+                 mascot_pop=mascot("p", 'class="pmasc"', 'aria-hidden="true"',
+                                   neck=(TPL / "partials/mascot-bowtie.svg").read_text(encoding="utf-8")),
+                 socials_footer=socials(site, "lite"),
+                 ga_note=(" This website counts visits and clicks with Google Analytics." if ga else ""),
+                 designer=(f'<a href="{attr(site["designer_url"])}">Muhammad Aqib Khan</a>'
+                           if site.get("designer_url") else "Muhammad Aqib Khan"),
+                 source=esc(data["source"]),
+                 script=js)
+    write_pages(layout, pages, qidx)
+    print(f"Built dist/: {len(pages)} pages, each at its own address, {n_courses} courses, "
           f"{len(data['universities'])} universities.")
+
+
+# ---------------------------------------------------------------- one file per page (owner, 2026-12-22)
+# Every page has its own address (/uni-sejong-masters/), title, description and canonical link, so Google can
+# list each one. Old addresses (/#uni-sejong-masters) still work: the Home file sends them to the new one.
+SITE_TITLE = "Study In Korea with Muhammad Aqib Khan"
+
+
+def plain_text(h):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).strip()
+
+
+def page_meta(name, sec, default_desc):
+    """Title and description for one page, from its own heading and subtitle."""
+    if name == "home":
+        return SITE_TITLE, default_desc
+    h1 = re.search(r"<h1[^>]*>(.*?)</h1>", sec, re.S)
+    at = re.search(r'<p class="at">(.*?)</p>', sec, re.S)
+    head = plain_text(h1.group(1)) if h1 else name.replace("-", " ").title()
+    if at:
+        head = f"{head} at {plain_text(at.group(1))}"
+    sub = re.search(r'<header class="ph">.*?<p class="sub">(.*?)</p>', sec, re.S)
+    desc = plain_text(sub.group(1)) if sub else ""
+    if at and not desc:
+        desc = f"{head}: courses, tuition fees, deadline, requirements and scholarships for international students."
+    if len(desc) < 40:
+        desc = (desc + " " + default_desc).strip()
+    if len(desc) > 160:
+        desc = desc[:157].rsplit(" ", 1)[0] + "..."
+    return f"{head} | {SITE_TITLE}", desc
+
+
+def write_pages(layout, pages, qidx):
+    names = [re.search(r'id="p-([a-z0-9-]+)"', s).group(1) for s in pages]
+    known = set(names)
+
+    def url(n):
+        return "/" if n == "home" else f"/{n}/"
+
+    def fix(h):
+        h = re.sub(r'href="#([a-z0-9-]+)"', lambda m: f'href="{url(m.group(1))}"' if m.group(1) in known else m.group(0), h)
+        h = re.sub(r'((?:src|href)=")((?:assets|css)/)', r"\1/\2", h)
+        h = re.sub(r'srcset="([^"]*)"', lambda m: 'srcset="' + re.sub(r'(^|,\s*)assets/', r'\1/assets/', m.group(1)) + '"', h)
+        return h
+
+    default_desc = re.search(r'<meta name="description" content="([^"]*)">', layout).group(1)
+    shell = fix(layout)
+    # outside links open in a new tab (written into the HTML, so it works without the script)
+    newtab = lambda h: re.sub(r'<a ((?:class="[^"]*" )?href="https?://[^"]+")', r'<a \1 target="_blank" rel="noopener"', h)
+    redirect = ('<script>(function(){var n=' + json.dumps(sorted(known - {"home"}), separators=(",", ":"))
+                + ';function go(){var h=location.hash.slice(1);if(n.indexOf(h)>=0)location.replace("/"+h+"/"+location.search);}'
+                + 'go();addEventListener("hashchange",go);})();</script>')
+    urls = []
+    for name, sec in zip(names, pages):
+        title, desc = page_meta(name, sec, default_desc)
+        full = SITE_URL.rstrip("/") + url(name)
+        sec = re.sub(r'class="page(?: on)?"', 'class="page on"', sec, count=1)
+        body = fix(sec) + ("\n" + qidx if 'class="fsearch"' in sec else "")
+        h = shell.replace("@@PAGES@@", body)
+        h = h.replace(f"<title>{SITE_TITLE}</title>", f"<title>{esc(title)}</title>")
+        h = h.replace(f'<meta name="description" content="{default_desc}">', f'<meta name="description" content="{attr(desc)}">')
+        h = h.replace(f'<link rel="canonical" href="{SITE_URL}">', f'<link rel="canonical" href="{full}">')
+        h = h.replace(f'<meta property="og:url" content="{SITE_URL}">', f'<meta property="og:url" content="{full}">')
+        h = h.replace(f'<meta property="og:title" content="{SITE_TITLE}">', f'<meta property="og:title" content="{esc(title)}">')
+        h = h.replace(f'<meta name="twitter:title" content="{SITE_TITLE}">', f'<meta name="twitter:title" content="{esc(title)}">')
+        if name == "home":
+            h = h.replace("<head>\n", "<head>\n" + redirect + "\n", 1)
+        out = DIST / "index.html" if name == "home" else DIST / name / "index.html"
+        out.parent.mkdir(exist_ok=True)
+        out.write_text(newtab(h), encoding="utf-8")
+        urls.append(full)
+    today = datetime.date.today().isoformat()
+    (DIST / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n",
+        encoding="utf-8")
 
 
 if __name__ == "__main__":

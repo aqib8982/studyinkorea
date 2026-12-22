@@ -86,15 +86,9 @@
     });
   }
 
-  /* ---------- YouTube pop-up: closable, returns on the next page, hidden over the footer ---------- */
+  /* ---------- YouTube pop-up: closable, back on the next page (it is in every page file), hidden over the footer ---------- */
   var pop = byId('ytpop');
   byId('ytx').addEventListener('click', function () { pop.classList.add('hide'); });
-  function showPop() {
-    pop.classList.remove('hide');
-    pop.style.animation = 'none';
-    void pop.offsetWidth; // restart the slide-in
-    pop.style.animation = '';
-  }
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { pop.classList.toggle('atfoot', e.isIntersecting); });
@@ -114,45 +108,22 @@
     else if (a.closest('.follow, .socbtns') || a.id === 'ytgo' || a.closest('#ytpop')) track('follow_click', {page: where, channel: label});
   }, true);
 
-  /* ---------- pages: one section per address (#home, #uni-sejong-masters, ...) ---------- */
-  var current = null;
-  function show(name, initial) {
-    stopVideos();
-    var page = byId('p-' + name);
-    if (!page) { name = 'home'; page = byId('p-home'); }
-    if (current === name) return;
-    current = name;
-    showPop();
-    $('.page').forEach(function (p) { p.classList.toggle('on', p === page); });
+  /* ---------- this page: each page is its own file at its own address (/uni-sejong-masters/) ---------- */
+  var page = document.querySelector('.page.on') || byId('p-home');
+  (function () {
     var nav = page.getAttribute('data-nav');
     $('.nav nav a').forEach(function (a) {
       if (a.getAttribute('data-n') === nav) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
-    if (!initial) {
-      window.scrollTo(0, 0);
-      try { page.setAttribute('tabindex', '-1'); page.focus({preventScroll: true}); } catch (e) {}
-    }
-    resetReveal(page);
-    setTimeout(reveal, 30);
-    setTimeout(updateShelves, 40);  // sizes are known only once the page is shown
-    var h1 = page.querySelector('h1'), crumb = page.querySelectorAll('.crumb a, .crumb span');  // each address counts as its own page, e.g. /uni-kaist-masters
+    reveal();
+    // Google's tag sends one page view of "/" when a visit starts ("visits started"); this one counts the page itself,
+    // as /<address> (e.g. /uni-kaist-masters, Home = /home), the same paths the reports used before 2026-12-22.
+    var name = page.id.replace(/^p-/, ''), h1 = page.querySelector('h1'), crumb = page.querySelectorAll('.crumb a, .crumb span');
     var title = name === 'home' ? 'Home' : crumb.length ? [].map.call(crumb, function (c) { return c.textContent.trim(); }).join(' > ') : (h1 ? h1.textContent.trim() : name);
-    // every later event carries this address too. Google's tag also sends one page view of "/" when a visit starts,
-    // so in the reports "/" counts visits started and /<address> counts the pages people saw.
     try { if (window.gtag) window.gtag('set', {page_location: location.origin + '/' + name, page_title: title}); } catch (e) {}
     track('page_view');
-  }
-  function fromHash() { return (location.hash || '').replace(/^#/, '') || 'home'; }
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
-    if (!a) return;
-    var name = a.getAttribute('href').slice(1);
-    if (!byId('p-' + name)) return;
-    e.preventDefault();
-    try { if (fromHash() !== name) location.hash = name; } catch (err) {}
-    show(name);
-  });
+  })();
   /* ---------- Home search: guides, universities, degrees, courses, videos and pages ---------- */
   (function () {
     var data = byId('qidx');
@@ -199,7 +170,7 @@
       }
       res.forEach(function (r) {
         var li = document.createElement('li'), a = document.createElement('a');
-        a.href = '#' + r.it[2];
+        a.href = r.it[2] === 'home' ? '/' : '/' + r.it[2] + '/';
         var k = document.createElement('span'); k.className = 'fk'; k.textContent = r.it[1];
         a.appendChild(document.createTextNode(r.it[0])); a.appendChild(k);
         li.appendChild(a); list.appendChild(li);
@@ -273,8 +244,6 @@
     a.parentNode.replaceChild(box, a);
     f.focus();
   });
-  window.addEventListener('hashchange', function () { show(fromHash()); });
-  show(fromHash(), true);
 
   /* ---------- footer year ---------- */
   var year = byId('fyear');
@@ -291,6 +260,7 @@
   $('#navlinks a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
 
   /* ---------- course search: text, location and degree filters ---------- */
+  if (byId('q')) (function () {
   var state = {city: '', lvl: '', q: ''};
   var rows = $('.crs'), total = rows.length;
   var names = $('.crs .pn, .crs .pm');
@@ -323,4 +293,5 @@
   $('#cityrow .chip, #lvlrow .chip').forEach(function (b) { if (!b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed', 'false'); });
   byId('q').addEventListener('input', function (e) { state.q = e.target.value; apply(); });
   apply();
+  })();
 })();
