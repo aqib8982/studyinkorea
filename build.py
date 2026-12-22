@@ -15,6 +15,7 @@ import html
 import json
 import re
 import shutil
+import textwrap
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -288,7 +289,7 @@ def page_level(data, site, uni, lv):
             f'<nav class="crumb" aria-label="Breadcrumb"><a href="#universities">Universities</a>'
             f'<a href="#uni-{uni["slug"]}">{esc(uni["name"])}</a><span>{esc(short_level(lv))}</span></nav>'
             f'<div class="uni"><header class="uh"><div>{logo(uni)}{city(uni)}'
-            f'<h1 class="pre">{esc(lv["name"])}</h1><p class="at">{esc(uni["name"])}</p></div>{uhd}</header>'
+            f'<h1 class="pre">{esc(lv["name"])}<span class="vh"> at </span><span class="at">{esc(uni["name"])}</span></h1></div>{uhd}</header>'
             f'{apply_box(site, uni, lv, dl)}'
             f'<h2 class="ch">Courses <span>{len(lv["programs"])}</span></h2>'
             f'<div class="tw"><table><thead><tr><th rowspan="2">{esc(L["programs"])}</th>'
@@ -406,7 +407,7 @@ def page_degree(data, key, label):
                          f'{deadline_td(first_deadline(lv))}<span class="go">View courses</span></a>')
     return (f'<section class="page" id="p-{key}" data-nav="degrees"><div class="wrap">'
             f'<nav class="crumb" aria-label="Breadcrumb"><a href="#degrees">Degrees</a><span>{label}</span></nav>'
-            f'<header class="ph"><h1>{label}</h1><p class="sub">Universities offering {label} programs for '
+            f'<header class="ph"><h1>{label} in South Korea</h1><p class="sub">Universities offering {label} programs for '
             f'{esc(data["intake"])}. Choose one to see its courses.</p></header>'
             f'<div class="tiles" data-passed-last>{"".join(tiles)}</div></div></section>')
 
@@ -721,7 +722,7 @@ def build():
                            if site.get("designer_url") else "Muhammad Aqib Khan"),
                  source=esc(data["source"]),
                  script=js)
-    write_pages(layout, pages, qidx)
+    write_pages(layout, pages, qidx, data, site, G)
     print(f"Built dist/: {len(pages)} pages, each at its own address, {n_courses} courses, "
           f"{len(data['universities'])} universities.")
 
@@ -736,27 +737,128 @@ def plain_text(h):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).strip()
 
 
+# Search titles end with this short name (the long site name was cut off by Google; 2026-12-22).
+TITLE_END = " | Aqib in Korea"
+
+
+def short_uni(name):
+    """'Ulsan National Institute of Science and Technology (UNIST)' -> 'UNIST'; other names lose the bracket."""
+    m = re.fullmatch(r"(.*?)\s*\((.*)\)", name)
+    if not m:
+        return name
+    return m.group(1) if len(m.group(1)) <= 32 else m.group(2)
+
+
+def tuition_from(levels):
+    """'Tuition from 3,857,000 KRW per semester', or nothing when any fee is yearly, missing or not in KRW."""
+    lows = []
+    for lv in levels:
+        for p in lv["programs"]:
+            fee = p.get("tuition_combined") or p.get("tuition_krw") or ""
+            nums = [int(x.replace(",", "")) for x in re.findall(r"([\d,]{7,})\s*KRW", fee)]
+            if not nums or "annual" in fee.lower() or "year" in fee.lower():
+                return ""
+            lows.append(min(nums))
+    return f"Tuition from {min(lows):,} KRW per semester" if lows else ""
+
+
 def page_meta(name, sec, default_desc):
-    """Title and description for one page, from its own heading and subtitle."""
-    if name == "home":
-        return SITE_TITLE, default_desc
+    """For a new page with no entry in data/seo.json yet: title and description from its own heading and subtitle."""
     h1 = re.search(r"<h1[^>]*>(.*?)</h1>", sec, re.S)
-    at = re.search(r'<p class="at">(.*?)</p>', sec, re.S)
-    head = plain_text(h1.group(1)) if h1 else name.replace("-", " ").title()
-    if at:
-        head = f"{head} at {plain_text(at.group(1))}"
-    sub = re.search(r'<header class="ph">.*?<p class="sub">(.*?)</p>', sec, re.S)
-    desc = plain_text(sub.group(1)) if sub else ""
-    if at and not desc:
-        desc = f"{head}: courses, tuition fees, deadline, requirements and scholarships for international students."
-    if len(desc) < 40:
-        desc = (desc + " " + default_desc).strip()
-    if len(desc) > 160:
-        desc = desc[:157].rsplit(" ", 1)[0] + "..."
-    return f"{head} | {SITE_TITLE}", desc
+    sub = re.search(r'<p class="sub">(.*?)</p>', sec, re.S)
+    print(f"Note: /{name}/ has no entry in data/seo.json, so its search title comes from its heading.")
+    return (plain_text(h1.group(1)) if h1 else name.replace("-", " ").title(),
+            textwrap.shorten(plain_text(sub.group(1)) if sub else html.unescape(default_desc), 160, placeholder="..."))
 
 
-def write_pages(layout, pages, qidx):
+def has_fees(levels):
+    return any(p.get("tuition_combined") or p.get("tuition_krw") or p.get("tuition_usd") for lv in levels for p in lv["programs"])
+
+
+def fit(first, *more, limit=160):
+    """The first sentence plus as many of the others, in order, as fit."""
+    for m in more:
+        if m and len(first) + 1 + len(m) <= limit:
+            first += " " + m
+    return first
+
+
+def shown_facts(facts):
+    """'Requirements, scholarships and dormitory.' naming only the facts the page really has (not N/A or TBC)."""
+    def real(key):
+        vals = [(e.get("value") or e.get("krw") or e.get("usd") or "").strip() for e in facts.get(key) or []]
+        return any(v and not re.fullmatch(r"(?i)(n/?a|-|—|details tbc|tbc)\.?", v) for v in vals)
+    parts = [w for k, w in (("requirements", "requirements"), ("scholarship", "scholarships"), ("dormitory", "dormitory")) if real(k)]
+    if not parts:
+        return ""
+    text = parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
+    return text[0].upper() + text[1:] + "."
+
+
+def seo_pages(data):
+    """{page name: (title, description)} for every page: data/seo.json, plus universities and degrees from the data."""
+    texts = json.loads((ROOT / "data/seo.json").read_text(encoding="utf-8"))
+    counts = {"n_unis": len(data["universities"]), "n_courses": sum(1 for _ in all_programs(data)), "intake": data["intake"]}
+    out = {k: (v["title"], v["desc"].format(**counts)) for k, v in texts.items() if k != "_about"}
+    for key, label in CATEGORIES:
+        n = sum(any(key in lv["categories"] for lv in u["levels"]) for u in data["universities"])
+        out[key] = (f"{label} in South Korea: Universities & Courses",
+                    f"{label} programs in South Korea for international students at {n} universities. "
+                    f"Compare course counts and deadlines, then open one for fees.")
+    for u in data["universities"]:
+        name, place = short_uni(u["name"]), u["city"]
+        degrees = ", ".join(short_level(lv) for lv in u["levels"])
+        n = sum(len(lv["programs"]) for lv in u["levels"])
+        # The university overview shows degrees, course counts and deadlines only (SEO review 2026-12-22).
+        out[f"uni-{u['slug']}"] = (
+            f"{name}: Courses & Admission",
+            fit(f"{name} in {place}, South Korea: {plural(n, 'course')} for international students ({degrees}).",
+                "See deadlines, then open a degree for fees and requirements."))
+        for lv in u["levels"]:
+            level, fee = short_level(lv), tuition_from([lv])
+            title = f"{name} {level}: " + ("Fees & Requirements" if has_fees([lv]) else "Courses & Requirements")
+            if len(title) > 60:  # e.g. "Integrated Masters & PhD / PhD": keep the degree, drop the tail
+                title = f"{name} {level}"
+            out[f"uni-{u['slug']}-{lv['slug']}"] = (
+                title,
+                fit(f"{level} at {name}, {place}: {plural(len(lv['programs']), 'course')} for international students.",
+                    fee and fee + ".", shown_facts(lv["facts"])))
+    return out
+
+
+# ---------------------------------------------------------------- structured data for search engines (2026-12-22)
+def json_ld(name, sec, title, desc, full, site, G):
+    """Who runs the site, where the page sits, and for guides who wrote them. Only facts shown on the site."""
+    me = SITE_URL + "#aqib"
+    person = {"@type": "Person", "@id": me, "name": site["owner"], "url": SITE_URL + "about/",
+              "sameAs": [site["socials"][k]["url"] for k in ("youtube", "instagram", "tiktok")]
+              + ([site["designer_url"]] if site.get("designer_url") else [])}
+    graph = []
+    if name == "home":
+        graph += [{"@type": "WebSite", "@id": SITE_URL + "#website", "url": SITE_URL, "name": "Aqib in Korea",
+                   "alternateName": [site["site_name"], "aqibinkorea.com"], "inLanguage": "en",
+                   "publisher": {"@id": me}}, person]
+    elif name == "about":
+        graph.append({"@type": "ProfilePage", "url": full, "mainEntity": person})
+    guide = next((g for g in G["guides"] if g["slug"] == name), None)
+    if guide:
+        graph.append({"@type": "Article", "headline": title, "description": desc, "url": full, "inLanguage": "en",
+                      "dateModified": guide.get("checked", G["checked"]), "author": person, "publisher": {"@id": me}})
+    if name != "home":
+        trail = [("Home", SITE_URL)]
+        crumb = re.search(r'<nav class="crumb"[^>]*>(.*?)</nav>', sec, re.S)
+        for slug, text in re.findall(r'<a href="#([a-z0-9-]+)">(.*?)</a>', crumb.group(1)) if crumb else []:
+            trail.append((plain_text(text), f"{SITE_URL}{slug}/"))
+        h1 = re.search(r"<h1[^>]*>(.*?)</h1>", sec, re.S)
+        last = re.search(r"<span>(.*?)</span>", crumb.group(1)) if crumb and not guide else None
+        trail.append((plain_text((last or h1).group(1)), full))
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": t, "item": u} for i, (t, u) in enumerate(trail, 1)]})
+    text = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
+    return '<script type="application/ld+json">' + text.replace("<", "\\u003c") + "</script>"
+
+
+def write_pages(layout, pages, qidx, data, site, G):
     names = [re.search(r'id="p-([a-z0-9-]+)"', s).group(1) for s in pages]
     known = set(names)
 
@@ -777,8 +879,11 @@ def write_pages(layout, pages, qidx):
                 + ';function go(){var h=location.hash.slice(1);if(n.indexOf(h)>=0)location.replace("/"+h+"/"+location.search);}'
                 + 'go();addEventListener("hashchange",go);})();</script>')
     urls = []
+    seo = seo_pages(data)
     for name, sec in zip(names, pages):
-        title, desc = page_meta(name, sec, default_desc)
+        title, desc = seo[name] = seo.get(name) or page_meta(name, sec, default_desc)
+        if len(title + TITLE_END) <= 62:  # longer ones would be cut off in search results
+            title += TITLE_END
         full = SITE_URL.rstrip("/") + url(name)
         sec = re.sub(r'class="page(?: on)?"', 'class="page on"', sec, count=1)
         body = fix(sec) + ("\n" + qidx if 'class="fsearch"' in sec else "")
@@ -789,6 +894,9 @@ def write_pages(layout, pages, qidx):
         h = h.replace(f'<meta property="og:url" content="{SITE_URL}">', f'<meta property="og:url" content="{full}">')
         h = h.replace(f'<meta property="og:title" content="{SITE_TITLE}">', f'<meta property="og:title" content="{esc(title)}">')
         h = h.replace(f'<meta name="twitter:title" content="{SITE_TITLE}">', f'<meta name="twitter:title" content="{esc(title)}">')
+        for tag in ('property="og:description"', 'name="twitter:description"'):
+            h = re.sub(f'<meta {tag} content="[^"]*">', lambda m: f'<meta {tag} content="{attr(desc)}">', h)
+        h = h.replace("</head>", json_ld(name, sec, seo[name][0], desc, full, site, G) + "\n</head>", 1)
         if name == "home":
             h = h.replace("<head>\n", "<head>\n" + redirect + "\n", 1)
         out = DIST / "index.html" if name == "home" else DIST / name / "index.html"
