@@ -343,8 +343,8 @@
      "html": "<ul><li><b>TOPIK I</b> (listening and reading): Level 1 from 80 points, Level 2 from 140.</li><li><b>TOPIK II</b> (listening, writing and reading): Level 3 from 120 points, Level 4 from 150, Level 5 from 190, Level 6 from 230.</li></ul><p>Your TOPIK level also sets how many hours you may work part-time. See <a href=\"#earnings\">Earnings</a>.</p>"
     },
     {
-     "h": "Next TOPIK dates in Korea",
-     "html": "<ul><li>Paper test (PBT 110): 10 January 2027. Registration 8–14 December 2026.</li><li>Internet test (IBT 17): 20 February 2027. Registration 15–21 December 2026.</li></ul><p>Test dates in Pakistan are set by the local organiser.</p>"
+     "h": "TOPIK dates in Korea, 2027",
+     "html": "<p>PBT is the paper test. IBT is the internet test.</p><div class=\"gtw\"><table><thead><tr><th>Test</th><th>Registration</th><th>Test date</th></tr></thead><tbody><tr><td>IBT 18</td><td>12–18 January</td><td>20 March</td></tr><tr><td>PBT 111</td><td>26 January – 1 February</td><td>11 April</td></tr><tr><td>PBT 112</td><td>9–15 March</td><td>15–16 May</td></tr><tr><td>IBT 19</td><td>6–12 April</td><td>12 June</td></tr><tr><td>PBT 113</td><td>20–26 April</td><td>3–4 July</td></tr><tr><td>IBT 20</td><td>6–12 July</td><td>28 August</td></tr><tr><td>PBT 114</td><td>3–9 August</td><td>16–17 October</td></tr><tr><td>IBT 21</td><td>17–23 August</td><td>23 October</td></tr><tr><td>PBT 115</td><td>31 August – 6 September</td><td>14 November</td></tr><tr><td>IBT 22</td><td>21–27 September</td><td>27 November</td></tr></tbody></table></div><p>Where two dates are shown, the Ministry of Education gives a Saturday–Sunday range; topik.go.kr shows your test day when you register.</p><p>Test dates and registration in Pakistan are set by the local organiser.</p>"
     },
     {
      "h": "English tests",
@@ -360,6 +360,10 @@
     {
      "name": "TOPIK: test schedule (Korean)",
      "url": "https://www.topik.go.kr/TWGUID/TWGUID0020.do"
+    },
+    {
+     "name": "Ministry of Education, Korea: 2027 TOPIK dates",
+     "url": "https://english.moe.go.kr/boardCnts/viewRenewal.do?boardID=265&boardSeq=107361&lev=0&searchType=null&statusYN=W&page=1&s=english&m=0201&opType=N"
     },
     {
      "name": "Study in Korea (NIIED): language tests (Korean)",
