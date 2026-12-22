@@ -233,5 +233,22 @@
       "apply": "https://ipsi1.uwayapply.com/2027/gradu1/dgist/?CHA=2",
       "guide": "https://www.dgist.ac.kr/iadm/sub02_01_01.do"
     }
+  },
+  "dongseo": {
+    "bachelors": {
+      "apply": "https://enter.jinhakapply.com/Notice/1057086/A",
+      "guide": "https://uni.dongseo.ac.kr/iec/index.php?pCode=admission&mode=view&idx=799",
+      "checked": "2026-12-22"
+    },
+    "masters": {
+      "apply": "https://enter.jinhakapply.com/Notice/1057085/A",
+      "guide": "https://uni.dongseo.ac.kr/iec/index.php?pCode=admission&mode=view&idx=799",
+      "checked": "2026-12-22"
+    },
+    "phd": {
+      "apply": "https://enter.jinhakapply.com/Notice/1057085/A",
+      "guide": "https://uni.dongseo.ac.kr/iec/index.php?pCode=admission&mode=view&idx=799",
+      "checked": "2026-12-22"
+    }
   }
 }

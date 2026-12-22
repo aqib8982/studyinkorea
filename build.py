@@ -232,7 +232,7 @@ def apply_box(site, uni, lv, dl):
     link = site["apply"].get(uni["slug"], {}).get(lv["slug"])
     if not link:
         return ""
-    checked = nice_date(uni.get("checked") or site["apply"]["checked"])  # researched universities carry their own date
+    checked = nice_date(link.get("checked") or uni.get("checked") or site["apply"]["checked"])  # an entry may carry its own date  # researched universities carry their own date
     guide = f'<a class="btn" href="{attr(link["guide"])}">Admission guide</a>' if link.get("guide") else ""
     forms = link.get("forms")
     if forms:  # one form per program track, e.g. "EAP + Bachelor" and "Bachelor"
