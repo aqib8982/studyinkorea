@@ -722,9 +722,218 @@ def build():
                            if site.get("designer_url") else "Muhammad Aqib Khan"),
                  source=esc(data["source"]),
                  script=js)
+    write_checklists(G, site)
     write_pages(layout, pages, qidx, data, site, G)
     print(f"Built dist/: {len(pages)} pages, each at its own address, {n_courses} courses, "
           f"{len(data['universities'])} universities.")
+
+
+# ---------------------------------------------------------------- visa checklist PDFs (owner, 2026-12-23)
+# One printable checklist per degree, made at every build from the "Documents by degree" table of the
+# visa-documents guide, so the PDFs never drift from the page. Plain standard-library PDF (Helvetica).
+_HW = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278]+[556]*10+[278,278,584,584,584,556,1015,
+       667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,
+       278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,
+       556,500,722,500,500,500,334,260,334,584]
+_HB = [278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278]+[556]*10+[333,333,584,584,584,611,975,
+       722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,
+       333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,
+       611,556,778,556,556,500,389,280,389,584]
+
+
+def _tw(text, bold, size):
+    w = _HB if bold else _HW
+    return sum(w[ord(c) - 32] if 32 <= ord(c) <= 126 else 556 for c in text) * size / 1000
+
+
+def _runs(h):
+    """HTML fragment -> [(text, bold)], keeping <b> as bold and dropping other tags."""
+    out = []
+    for part in re.split(r"(</?b(?:\s[^>]*)?>)", h):
+        if re.fullmatch(r"<b(?:\s[^>]*)?>", part):
+            out.append(None)
+        elif part == "</b>":
+            out.append(False)
+        else:
+            out.append(html.unescape(re.sub(r"<[^>]+>", "", part)))
+    runs, bold = [], False
+    for x in out:
+        if x is None:
+            bold = True
+        elif x is False:
+            bold = False
+        elif x:
+            runs.append((re.sub(r"\s+", " ", x), bold))
+    return runs
+
+
+def _wrap(runs, size, width):
+    flat, prev_end_space = [], True
+    for text, bold in runs:
+        toks = re.findall(r"\S+|\s+", text)
+        for t in toks:
+            if t.isspace():
+                prev_end_space = True
+            else:
+                flat.append((t, bold, prev_end_space and bool(flat)))
+                prev_end_space = False
+    lines, line, x = [], [], 0.0
+    for t, bold, sp in flat:
+        gap = _tw(" ", bold, size) if (sp and line) else 0
+        w = _tw(t, bold, size)
+        if line and x + gap + w > width:
+            lines.append(line); line, x, gap = [], 0.0, 0
+        line.append((("" if not line or not sp else " ") + t, bold)); x += gap + w
+    if line:
+        lines.append(line)
+    return lines
+
+
+def _pdf_str(t):
+    b = t.encode("cp1252", "replace")
+    return "(" + b.decode("latin-1").replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)") + ")"
+
+
+class _Page:
+    def __init__(self):
+        self.ops, self.links = [], []
+
+    def text(self, x, y, line, size, rgb=(0.059, 0.118, 0.169), bold_rgb=None, spacing=0):
+        self.ops.append("BT %.2f Tc %.2f %.2f Td" % (spacing, x, y))
+        for t, bold in line:
+            self.ops.append("%.3f %.3f %.3f rg" % (bold_rgb if (bold and bold_rgb) else rgb))
+            self.ops.append("/%s %.1f Tf %s Tj" % ("F2" if bold else "F1", size, _pdf_str(t)))
+        self.ops.append("ET")
+
+    def rect(self, x, y, w, h, fill=None, stroke=None, lw=0.8):
+        if fill:
+            self.ops.append("%.3f %.3f %.3f rg %.2f %.2f %.2f %.2f re f" % (*fill, x, y, w, h))
+        if stroke:
+            self.ops.append("%.3f %.3f %.3f RG %.2f w %.2f %.2f %.2f %.2f re S" % (*stroke, lw, x, y, w, h))
+
+    def rrect(self, x, y, w, h, r, fill=None, stroke=None, lw=0.8):
+        k = 0.5523 * r
+        path = ("%.2f %.2f m %.2f %.2f l %.2f %.2f %.2f %.2f %.2f %.2f c %.2f %.2f l %.2f %.2f %.2f %.2f %.2f %.2f c "
+                "%.2f %.2f l %.2f %.2f %.2f %.2f %.2f %.2f c %.2f %.2f l %.2f %.2f %.2f %.2f %.2f %.2f c h") % (
+            x + r, y, x + w - r, y, x + w - r + k, y, x + w, y + r - k, x + w, y + r, x + w, y + h - r,
+            x + w, y + h - r + k, x + w - r + k, y + h, x + w - r, y + h, x + r, y + h,
+            x + r - k, y + h, x, y + h - r + k, x, y + h - r, x, y + r, x, y + r - k, x + r - k, y, x + r, y)
+        if fill:
+            self.ops.append("%.3f %.3f %.3f rg %s f" % (*fill, path))
+        if stroke:
+            self.ops.append("%.3f %.3f %.3f RG %.2f w %s S" % (*stroke, lw, path))
+
+    def circle(self, cx, cy, r, fill):
+        self.rrect(cx - r, cy - r, 2 * r, 2 * r, r, fill=fill)
+
+    def line(self, x1, y1, x2, y2, rgb, lw=0.6):
+        self.ops.append("%.3f %.3f %.3f RG %.2f w %.2f %.2f m %.2f %.2f l S" % (*rgb, lw, x1, y1, x2, y2))
+
+
+def _pdf_bytes(pages):
+    objs = ["<< /Type /Catalog /Pages 2 0 R >>", None,
+            "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
+            "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>",
+            "<< /Title (Visa documents checklist) /Author (Study In Korea with Muhammad Aqib Khan) >>"]
+    kids = []
+    for pg in pages:
+        stream = "\n".join(pg.ops).encode("latin-1")
+        objs.append(b"<< /Length %d >>\nstream\n" % len(stream) + stream + b"\nendstream")
+        cid = len(objs)
+        annots = []
+        for (x1, y1, x2, y2, url) in pg.links:
+            objs.append("<< /Type /Annot /Subtype /Link /Rect [%.1f %.1f %.1f %.1f] /Border [0 0 0] "
+                        "/A << /S /URI /URI %s >> >>" % (x1, y1, x2, y2, _pdf_str(url)))
+            annots.append("%d 0 R" % len(objs))
+        objs.append("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Contents %d 0 R "
+                    "/Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Annots [%s] >>" % (cid, " ".join(annots)))
+        kids.append("%d 0 R" % len(objs))
+    objs[1] = "<< /Type /Pages /Kids [%s] /Count %d >>" % (" ".join(kids), len(kids))
+    out, offs = bytearray(b"%PDF-1.4\n%\xe2\xe3\xcf\xd3\n"), []
+    for i, o in enumerate(objs, 1):
+        offs.append(len(out))
+        out += b"%d 0 obj\n" % i + (o if isinstance(o, bytes) else o.encode("latin-1")) + b"\nendobj\n"
+    x = len(out)
+    out += b"xref\n0 %d\n0000000000 65535 f \n" % (len(objs) + 1) + b"".join(b"%010d 00000 n \n" % o for o in offs)
+    out += b"trailer\n<< /Size %d /Root 1 0 R /Info 5 0 R >>\nstartxref\n%d\n%%%%EOF\n" % (len(objs) + 1, x)
+    return bytes(out)
+
+
+CHECKLISTS = [("bachelors", "Bachelor's", 1), ("masters", "Master's", 2), ("phd", "PhD", 3)]
+
+
+def write_checklists(G, site):
+    g = next((x for x in G["guides"] if x["slug"] == "visa-documents"), None)
+    if not g:
+        return
+    sec = next(s for s in g["sections"] if "<table" in s["html"])["html"]
+    rows = re.findall(r"<tr>(.*?)</tr>", sec.split("<tbody>", 1)[1].split("</tbody>", 1)[0], re.S)
+    rows = [re.findall(r"<td>(.*?)</td>", r, re.S) for r in rows]
+    warn = re.search(r'<div class="gwarn">(.*?)</div>', sec, re.S)
+    notes = [n for n in re.findall(r'<p class="gfoot">(.*?)</p>', sec, re.S) if "<a " not in n]
+    # PDF look chosen by the owner (2026-12-23): white page, red label and red-edged warning, plain checkboxes
+    navy, red, muted, line_c = (0.047, 0.196, 0.290), (0.757, 0.090, 0.125), (0.345, 0.400, 0.459), (0.867, 0.890, 0.914)
+    L, R, W = 50, 545.28, 495.28
+    guide_url = SITE_URL + "visa-documents/"
+    yt = site["socials"]["youtube"]["url"]
+    (DIST / "downloads").mkdir(exist_ok=True)
+    for key, label, col in CHECKLISTS:
+        pages = [_Page()]
+        pg, y = pages[0], 790
+
+        def need(h):
+            nonlocal pg, y
+            if y - h < 110:
+                pages.append(_Page()); pg = pages[-1]; y = 790
+
+        pg.text(L, y, [("STUDY IN KOREA WITH MUHAMMAD AQIB KHAN", True)], 8.5, red); y -= 30
+        pg.text(L, y, [("D-2 student visa checklist: " + label, True)], 21, navy); y -= 20
+        pg.text(L, y, [("Documents to bring to the Korean Embassy in Islamabad. Tick each one when it is ready.", False)], 10.5, muted); y -= 26
+        pg.text(L, y, [("Name: ", True), ("_" * 46, False), ("     Date: ", True), ("_" * 18, False)], 10.5, muted); y -= 24
+        if warn:
+            runs = _runs(warn.group(1))
+            if runs and runs[0][1] and not runs[0][0].rstrip().endswith("."):
+                runs[0] = (runs[0][0].rstrip() + ".", True)
+            wl = _wrap(runs, 10.5, W - 28)
+            h = len(wl) * 14.5 + 18
+            pg.rect(L, y - h, W, h, fill=(1, 0.957, 0.957)); pg.rect(L, y - h, 4, h, fill=red)
+            yy = y - 20
+            for ln in wl:
+                pg.text(L + 16, yy, ln, 10.5, bold_rgb=red); yy -= 14.5
+            y -= h + 22
+        pg.line(L, y + 8, R, y + 8, line_c, 0.8)
+        n = 0
+        for cells in rows:
+            if len(cells) < 4 or "&#10003;" not in cells[col] and "\u2713" not in cells[col]:
+                continue
+            n += 1
+            txt = cells[0].replace(" (see below)", "")
+            wl = _wrap(_runs(txt), 11, W - 30)
+            h = len(wl) * 15 + 12
+            need(h)
+            pg.rect(L, y - 11, 12, 12, stroke=navy, lw=1)
+            yy = y - 9
+            for ln in wl:
+                pg.text(L + 26, yy, ln, 11); yy -= 15
+            y -= h
+            pg.line(L + 26, y + 6, R, y + 6, line_c)
+        assert n >= 10, f"visa checklist {key}: only {n} documents found"
+        y -= 10
+        for nt in notes:
+            wl = _wrap(_runs(nt), 9, W)
+            need(len(wl) * 12 + 6)
+            for ln in wl:
+                pg.text(L, y, ln, 9, muted); y -= 12
+            y -= 6
+        fy = 78
+        pg.line(L, fy + 26, R, fy + 26, line_c, 0.8)
+        pg.text(L, fy + 10, [("Full guide and updates: ", True), (guide_url.replace("https://", ""), False)], 9.5, navy)
+        pg.links.append((L, fy + 6, L + 330, fy + 20, guide_url))
+        pg.text(L, fy - 5, [("Videos on studying in Korea: ", True), (yt.replace("https://", ""), False)], 9.5, navy)
+        pg.links.append((L, fy - 9, L + 330, fy + 5, yt))
+        pg.text(L, fy - 22, [(f"Embassy information checked on {nice_date(g.get('checked', ''))}. "
+                              "Rules can change: confirm with the embassy before you apply.", False)], 8.5, muted)
+        (DIST / "downloads" / f"visa-checklist-{key}.pdf").write_bytes(_pdf_bytes(pages))
 
 
 # ---------------------------------------------------------------- one file per page (owner, 2026-12-22)
