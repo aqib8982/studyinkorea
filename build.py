@@ -60,6 +60,11 @@ def nice_date(iso):
     return f"{d:%b} {d.day}, {d.year}"
 
 
+def long_date(iso):
+    d = datetime.date.fromisoformat(iso)
+    return f"{d:%B} {d.day}, {d.year}"
+
+
 def short_level(level):
     """First line of a level name: 'Masters\\n(1 day class per week)' -> 'Masters'."""
     return level["name"].split("\n")[0]
@@ -112,9 +117,31 @@ def first_deadline(level):
     return level["deadlines"][0] if level["deadlines"] else None
 
 
-def uni_deadline(uni):
-    dates = [first_deadline(lv) for lv in uni["levels"] if first_deadline(lv)]
-    return min(dates) if dates else None
+def level_intake(data, lv):
+    """The intake a level's deadline is for: its own "intake", else the sheet's (March 2027)."""
+    return lv.get("intake") or data["intake"]
+
+
+def intakes(data, levels=None):
+    """Every intake in use, earliest first, e.g. ["March 2027", "September 2027"]."""
+    levels = levels if levels is not None else [lv for u in data["universities"] for lv in u["levels"]]
+    return sorted({level_intake(data, lv) for lv in levels}, key=lambda s: datetime.datetime.strptime(s, "%B %Y"))
+
+
+def intakes_text(names):
+    """"March & September 2027"."""
+    years = {n.split()[1] for n in names}
+    return " & ".join(n.split()[0] for n in names) + " " + years.pop() if len(years) == 1 else " & ".join(names)
+
+
+def uni_deadlines(data, uni):
+    """[(intake, first deadline, levels)] for a university, latest intake first."""
+    out = []
+    for name in reversed(intakes(data, uni["levels"])):
+        lvs = [lv for lv in uni["levels"] if level_intake(data, lv) == name and first_deadline(lv)]
+        if lvs:
+            out.append((name, min(first_deadline(lv) for lv in lvs), lvs))
+    return out
 
 
 # ---------------------------------------------------------------- small parts
@@ -127,10 +154,11 @@ def city(uni):
     return f'<p class="city">{esc(uni["city"])}</p>'  # English only (owner, 2026-11-22)
 
 
-def deadline_td(iso):
+def deadline_td(iso, intake, degrees=""):
     if not iso:
         return ""
-    return (f'<p class="td"><span class="lbl">Deadline</span>'
+    return (f'<p class="td"><span class="lbl">{esc(degrees + " deadline" if degrees else "Deadline")}</span>'
+            f'<span class="itk">{esc(intake)} intake</span>'
             f'<span class="dl" data-date="{iso}">{nice_date(iso)}</span></p>')
 
 
@@ -140,7 +168,29 @@ def names_summary(programs, limit=3):
     return esc(", ".join(names)) + more
 
 
-def uni_tile(uni):
+def uni_tile_deadlines(data, uni):
+    """One deadline per intake; the degrees are named only when a university has more than one intake."""
+    rows = uni_deadlines(data, uni)
+    return "".join(deadline_td(dl, name, ", ".join(short_level(lv) for lv in lvs) if len(rows) > 1 else "")
+                   for name, dl, lvs in rows)
+
+
+def home_groups(data):
+    """Home's universities by intake. One with two intakes sits once, under its later intake, showing both deadlines.
+    site.js moves a group whose deadlines have all passed below one that is still open."""
+    out = []
+    for name in intakes(data):
+        unis = [u for u in data["universities"] if intakes(data, u["levels"])[-1] == name]
+        if unis:
+            tiles = "".join(uni_tile(data, u) for u in unis)
+            out.append(f'<section class="igroup"><h3 class="subh">{esc(name)} intake</h3>'
+                       f'<div class="tiles ugrid" data-passed-last>{tiles}</div>'
+                       f'<p class="umore"><button type="button" class="btn" hidden>Show all {len(unis)} universities'
+                       f'<span class="vh"> for {esc(name)}</span></button></p></section>')
+    return "".join(out)
+
+
+def uni_tile(data, uni):
     progs = [p for lv in uni["levels"] for p in lv["programs"]]
     chips = "".join(f"<li>{esc(short_level(lv))}</li>" for lv in uni["levels"])
     badge = f'<p class="natb">{esc(uni.get("kind", "National university"))}</p>' if uni.get("national") else ""
@@ -148,7 +198,7 @@ def uni_tile(uni):
             f'<h3>{esc(uni["name"])}</h3>'
             f'<ul class="lvchips" aria-label="Degree levels">{chips}</ul>'
             f'<p class="tm"><b>{plural(len(progs), "course")}</b> including {names_summary(progs)}</p>'
-            f'{deadline_td(uni_deadline(uni))}<span class="ubtn">Explore Details</span></a>')
+            f'{uni_tile_deadlines(data, uni)}<span class="ubtn">Explore Details</span></a>')
 
 
 def degree_tiles(data):
@@ -173,13 +223,13 @@ def socials(site, kind):
 
 
 # ---------------------------------------------------------------- pages
-def page_university(uni):
+def page_university(data, uni):
     tiles = []
     for lv in uni["levels"]:
         tiles.append(f'<a class="tile" href="#uni-{uni["slug"]}-{lv["slug"]}"><h3 class="pre">{esc(lv["name"])}</h3>'
                      f'<p class="tm">{plural(len(lv["programs"]), "course")}</p>'
                      f'<p class="tm">{names_summary(lv["programs"])}</p>'
-                     f'{deadline_td(first_deadline(lv))}<span class="go">View courses</span></a>')
+                     f'{deadline_td(first_deadline(lv), level_intake(data, lv))}<span class="go">View courses</span></a>')
     return (f'<section class="page" id="p-uni-{uni["slug"]}" data-nav="universities"><div class="wrap">'
             f'<nav class="crumb" aria-label="Breadcrumb"><a href="#universities">Universities</a><span>{esc(uni["name"])}</span></nav>'
             f'<header class="ph">{logo(uni, "lgc")}{city(uni)}<h1>{esc(uni["name"])}</h1>'
@@ -233,6 +283,7 @@ def apply_box(site, uni, lv, dl):
     link = site["apply"].get(uni["slug"], {}).get(lv["slug"])
     if not link:
         return ""
+    opens_attr = f' data-opens="{lv["opens"]}"' if lv.get("opens") else ""
     checked = nice_date(link.get("checked") or uni.get("checked") or site["apply"]["checked"])  # an entry may carry its own date  # researched universities carry their own date
     guide = f'<a class="btn" href="{attr(link["guide"])}">Admission guide</a>' if link.get("guide") else ""
     forms = link.get("forms")
@@ -253,9 +304,11 @@ def apply_box(site, uni, lv, dl):
             head = f'Apply directly to {esc(uni["name"])}'
             text = 'The button opens the university\'s own application site, so you can apply yourself.'
             source = "Official link"
-        buttons = (f'<a class="btn red" href="{attr(link["apply"])}"><span class="apopen">Apply now</span>'
+        opens = lv.get("opens")  # not open yet: site.js shows this until the day comes
+        soon = f'<span class="apsoon">Opens {long_date(opens)}</span>' if opens else ""
+        buttons = (f'<a class="btn red" href="{attr(link["apply"])}"><span class="apopen">Apply now</span>{soon}'
                    f'<span class="apclosed">Official application site</span></a>')
-    return (f'<div class="apply" data-date="{dl or ""}"><div class="apt">'
+    return (f'<div class="apply" data-date="{dl or ""}"{opens_attr}><div class="apt">'
             f'<h2>{head}</h2><p>{text}</p>'
             f'<p class="apshut">The deadline on this page has passed. The university\'s site shows its next intake.</p>'
             f'<p class="apc">{source}, checked {checked}</p></div>'
@@ -274,7 +327,8 @@ def page_level(data, site, uni, lv):
                     note=site["kuac_note"] if any("KUAC" in (e.get("value") or "") for e in f["enrollment_fee"]) else "")
              + fact(L["visa_from_korea"], f["visa_from_korea"]))
     dl = first_deadline(lv)
-    facts += (f'<div class="fact "><dt>{esc(L["deadline"])}</dt><dd><p class="v dl" data-date="{dl}">{nice_date(dl)}</p></dd></div>'
+    facts += (f'<div class="fact "><dt>{esc(L["deadline"])}</dt><dd><p class="v dl" data-date="{dl}">{nice_date(dl)}</p>'
+              f'<p class="v">{esc(level_intake(data, lv))} intake</p></dd></div>'
               if dl else f'<div class="fact "><dt>{esc(L["deadline"])}</dt><dd><p class="v">—</p></dd></div>')
     facts += (f'<div class="fact wa"><dt class="vh">Contact</dt>'  # label for screen readers; keeps the list valid
               f'<dd><a class="wabtn" href="{attr(site["whatsapp"])}">Message me on WhatsApp</a></dd></div>')
@@ -283,7 +337,9 @@ def page_level(data, site, uni, lv):
     if others:
         sib = ('<p class="sib">Other degrees at this university: '
                + "".join(f'<a href="#uni-{uni["slug"]}-{o["slug"]}">{esc(short_level(o))}</a>' for o in others) + "</p>")
-    uhd = (f'<div class="uhd"><span class="lbl">Deadline</span><span class="dl" data-date="{dl}">{nice_date(dl)}</span></div>'
+    itk = f'<span class="itk">{esc(level_intake(data, lv))} intake</span>'
+    itn = f'<p class="itn">{esc(lv["intake_note"])}</p>' if lv.get("intake_note") else ""
+    uhd = (f'<div class="uhd"><span class="lbl">Deadline</span>{itk}<span class="dl" data-date="{dl}">{nice_date(dl)}</span>{itn}</div>'
            if dl else "")
     return (f'<section class="page" id="p-uni-{uni["slug"]}-{lv["slug"]}" data-nav="universities"><div class="wrap">'
             f'<nav class="crumb" aria-label="Breadcrumb"><a href="#universities">Universities</a>'
@@ -404,11 +460,11 @@ def page_degree(data, key, label):
             tiles.append(f'<a class="tile" href="#uni-{u["slug"]}-{lv["slug"]}">{logo(u)}{city(u)}'
                          f'<h3>{esc(u["name"])}</h3><p class="tm pre">{esc(lv["name"])}</p>'
                          f'<p class="tm">{plural(len(lv["programs"]), "course")}</p>'
-                         f'{deadline_td(first_deadline(lv))}<span class="go">View courses</span></a>')
+                         f'{deadline_td(first_deadline(lv), level_intake(data, lv))}<span class="go">View courses</span></a>')
     return (f'<section class="page" id="p-{key}" data-nav="degrees"><div class="wrap">'
             f'<nav class="crumb" aria-label="Breadcrumb"><a href="#degrees">Degrees</a><span>{label}</span></nav>'
             f'<header class="ph"><h1>{label} in South Korea</h1><p class="sub">Universities offering {label} programs for '
-            f'{esc(data["intake"])}. Choose one to see its courses.</p></header>'
+            f'{esc(intakes_text(intakes(data, [lv for u in data["universities"] for lv in u["levels"] if key in lv["categories"]])))}. Choose one to see its courses.</p></header>'
             f'<div class="tiles" data-passed-last>{"".join(tiles)}</div></div></section>')
 
 
@@ -659,16 +715,16 @@ def build():
             mascot_hero=mascot("", 'class="masc hm"',
                                'role="img" aria-label="A cute blue girl mascot with a pink hair bow waving hello"',
                                face=(TPL / "partials/mascot-bow.svg").read_text(encoding="utf-8")),
-            n_unis=len(data["universities"]), n_courses=n_courses, intake=esc(data["intake"]),
-            uni_tiles_home="".join(uni_tile(u) for u in data["universities"]),
+            n_unis=len(data["universities"]), n_courses=n_courses, intake=esc(intakes_text(intakes(data))),
+            uni_groups=home_groups(data),
             degree_tiles=degree_tiles(data), portrait=portrait,
             video_cards=video_cards(site, thumbs, tall), socials_lite=socials(site, "lite")),
-        tpl("universities.html", uni_tiles="".join(uni_tile(u) for u in data["universities"])),
+        tpl("universities.html", uni_tiles="".join(uni_tile(data, u) for u in data["universities"])),
         tpl("degrees.html", degree_tiles=degree_tiles(data)),
         tpl("courses.html", city_chips=city_chips(data), course_rows=course_rows(data)),
     ]
     for u in data["universities"]:
-        pages.append(page_university(u))
+        pages.append(page_university(data, u))
         for lv in u["levels"]:
             pages.append(page_level(data, site, u, lv))
     for key, label in CATEGORIES:
@@ -1007,7 +1063,7 @@ def shown_facts(facts):
 def seo_pages(data):
     """{page name: (title, description)} for every page: data/seo.json, plus universities and degrees from the data."""
     texts = json.loads((ROOT / "data/seo.json").read_text(encoding="utf-8"))
-    counts = {"n_unis": len(data["universities"]), "n_courses": sum(1 for _ in all_programs(data)), "intake": data["intake"]}
+    counts = {"n_unis": len(data["universities"]), "n_courses": sum(1 for _ in all_programs(data)), "intake": intakes_text(intakes(data))}
     out = {k: (v["title"], v["desc"].format(**counts)) for k, v in texts.items() if k != "_about"}
     for key, label in CATEGORIES:
         n = sum(any(key in lv["categories"] for lv in u["levels"]) for u in data["universities"])

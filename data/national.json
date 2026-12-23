@@ -287,6 +287,8 @@
      "deadlines": [
       "2027-01-14"
      ],
+     "intake": "September 2027",
+     "intake_note": "Fall 2027 intake. Applications run from November 10, 2026 to January 14, 2027, 6:00 PM (KST). The Spring 2027 intake is closed.",
      "programs": [
       {
        "name": "Physics",
@@ -467,6 +469,9 @@
      "deadlines": [
       "2027-02-05"
      ],
+     "intake": "September 2027",
+     "opens": "2027-01-07",
+     "intake_note": "Fall 2027 intake. Applications run from January 7 to February 5, 2027, 5:00 PM (KST). The Spring 2027 intake is closed.",
      "programs": [
       {
        "name": "Physics",
@@ -2351,6 +2356,7 @@
      "deadlines": [
       "2027-01-29"
      ],
+     "intake": "September 2027",
      "programs": [
       {
        "name": "AI",
@@ -2736,6 +2742,7 @@
      "deadlines": [
       "2027-01-22"
      ],
+     "intake": "September 2027",
      "programs": [
       {
        "name": "Mechanical Engineering",
@@ -3203,6 +3210,7 @@
      "deadlines": [
       "2027-01-28"
      ],
+     "intake": "September 2027",
      "programs": [
       {
        "name": "Physics",

@@ -7,9 +7,9 @@
         <ul class="hpoints"><li>Direct University Applications</li><li>No Consultation Fees</li><li>Reliable Admission Guidance</li></ul>
         <div class="cta hcta"><a class="btn red" href="#universities">Explore Universities</a><a class="btn" href="#videos">Watch My Videos</a></div>
       </div>
-      <aside class="hvis" aria-label="March 2027 intake at a glance">
+      <aside class="hvis" aria-label="{{intake}} at a glance">
         <div class="hvtop">{{mascot_hero}}<ul class="hi hirow" aria-label="Hello in four languages"><li lang="en">Hello!</li><li>Annyeonghaseyo!</li><li lang="ur" dir="rtl">السلام علیکم</li><li lang="ps" dir="rtl">ستړي مه شئ</li></ul></div>
-        <ul class="hfacts"><li><b>{{n_unis}}</b><span>universities</span></li><li><b>{{n_courses}}</b><span>courses</span></li><li><b>{{intake}}</b><span>intake</span></li></ul>
+        <ul class="hfacts"><li><b>{{n_unis}}</b><span>universities</span></li><li><b>{{n_courses}}</b><span>courses</span></li><li><b>{{intake}}</b><span>intakes</span></li></ul>
       </aside>
     </div>
   </div></header>
@@ -27,11 +27,10 @@
   </div></div>
 
   <div class="band disc"><div class="wrap">
-    <p class="kick">{{intake}} intake</p>
+    <p class="kick">{{intake}} intakes</p>
     <h2>Explore universities and programs</h2>
     <p class="bsub">Choose a university to see its degrees, courses, fees and requirements.</p>
-    <div class="tiles ugrid" data-passed-last>{{uni_tiles_home}}</div>
-    <p class="umore"><button type="button" class="btn" id="unimore" hidden>Show all {{n_unis}} universities</button></p>
+    <div class="igroups">{{uni_groups}}</div>
     <h3 class="subh">Browse by degree</h3>
     <div class="tiles dgrid">{{degree_tiles}}</div>
     <a class="searchbar" href="#courses"><span>Search all {{n_courses}} courses by name</span><i aria-hidden="true">&rsaquo;</i></a>

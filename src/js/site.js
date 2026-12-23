@@ -29,21 +29,29 @@
   $('.apply[data-date]').forEach(function (box) {
     var n = daysLeft(box.getAttribute('data-date'));
     if (n !== null && n < 0) box.classList.add('closed');
+    var o = daysLeft(box.getAttribute('data-opens'));  // opening day still ahead
+    if (o !== null && o > 0) box.classList.add('soon');
   });
   // Lists marked data-passed-last keep their order, but entries whose deadline has passed move to the end.
   $('[data-passed-last]').forEach(function (list) {
     var items = Array.prototype.slice.call(list.children);
     var passed = items.filter(function (it) {
-      var d = it.getAttribute('data-date') || (it.querySelector('.dl[data-date]') || {getAttribute: function () { return ''; }}).getAttribute('data-date');
-      var n = daysLeft(d);
-      return n !== null && n < 0;
+      // a university with two intakes has two dates: it has passed only when both have
+      var ds = it.hasAttribute('data-date') ? [it.getAttribute('data-date')] : $('.dl[data-date]', it).map(function (e) { return e.getAttribute('data-date'); });
+      return ds.length > 0 && ds.every(function (d) { var n = daysLeft(d); return n !== null && n < 0; });
     });
     passed.forEach(function (it) { list.appendChild(it); });
   });
 
-  // Home: the first 6 universities (open deadlines first), the rest one tap away (all show without scripts).
-  (function () {
-    var grid = document.querySelector('#p-home .ugrid'), btn = byId('unimore');
+  // Home: universities by intake. A group whose deadlines have all passed moves below one that is still open.
+  $('.igroups').forEach(function (box) {
+    Array.prototype.slice.call(box.children).filter(function (g) {
+      return $('.dl[data-date]', g).every(function (e) { return daysLeft(e.getAttribute('data-date')) < 0; });
+    }).reverse().forEach(function (g) { box.appendChild(g); });  // all passed: latest intake first
+  });
+  // In each group the first 6 (open deadlines first), the rest one tap away (all show without scripts).
+  $('.igroup').forEach(function (g) {
+    var grid = g.querySelector('.ugrid'), btn = g.querySelector('.umore button');
     if (!grid || !btn || grid.children.length <= 6) return;
     var rest = Array.prototype.slice.call(grid.children, 6);
     rest.forEach(function (t) { t.hidden = true; });
@@ -53,7 +61,7 @@
       btn.parentNode.removeChild(btn);
       var a = rest[0].querySelector('a') || rest[0]; if (a.focus) a.focus({preventScroll: true});
     });
-  })();
+  });
 
   /* ---------- reveal on scroll (content stays visible if this cannot run) ---------- */
   var REVEAL = '.band .wrap > h2, .band .wrap > .kick, .band .wrap > .bsub, .band .wrap > .subh, .bhead, .hwc, .hownote, ' +
