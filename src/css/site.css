@@ -778,6 +778,9 @@ html:not(.js) .fsearch{display:none}
 .qal{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
 .qa p{margin:0 0 8px;font-size:18px;line-height:1.55;color:var(--ink)}
 .qa p:last-child{margin-bottom:0}
+/* Source line in a Quick Answer (owner, 2026-12-23: no buttons that send readers away before they read the page) */
+.qa p.qsrc{margin-top:12px;font-size:14px;line-height:1.5;color:var(--muted)}
+.qsrc a{color:var(--link);text-underline-offset:3px}
 .guide .story ul{padding-left:1.2em}
 .guide .story li{margin:6px 0;line-height:1.55}
 .gvid{max-width:520px;margin:28px auto 0}
