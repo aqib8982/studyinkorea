@@ -559,36 +559,87 @@ html.js .page.on{display:block}
   .ytpop .play{font-size:14px;padding:8px 14px;margin-top:6px}
 }
 
-/* ---------- Footer ---------- */
-footer.ft{font-size:16px;background:var(--paper);color:var(--muted);border-top:1px solid var(--line);padding:64px 0 32px}
-.ftop{display:grid;gap:40px 48px}
-.flogo{display:inline-block;font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:-.03em;text-decoration:none;line-height:1.2;color:var(--navy)}
-.flogo span{display:block;font-size:17px;font-weight:500;letter-spacing:-.01em;color:var(--muted)}
-.fbrand p{margin:14px 0 0;font-size:17px;max-width:320px}
-.fclaims{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
-.fclaims li{position:relative;padding-left:26px;font-size:15px;font-weight:600;color:var(--ink)}
-.fclaims li::before{content:"";position:absolute;left:0;top:3px;width:16px;height:16px;border-radius:50%;background:var(--navy)}
-.fclaims li::after{content:"";position:absolute;left:5.5px;top:6px;width:4px;height:7px;border-right:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:rotate(45deg);border-color:#fff}
-.fcolm{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
-.fcolm a:not(.wabtn){text-decoration:none;padding:8px 0;color:var(--ink)}
-.fcolm a:not(.wabtn):hover{text-decoration:underline;text-underline-offset:4px;color:var(--navy)}
-footer.ft .fphone{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;padding:4px 0 2px;color:var(--navy)}
-footer.ft .wabtn{margin-top:10px;font-size:15px;padding:11px 18px}
-footer.ft .fphone,footer.ft .wabtn{white-space:nowrap}
+/* ---------- Footer (redesign 2026-12-23) ----------
+   One shared grid: the four follow buttons and the columns below them use the same
+   4 columns and the same gap (--fg), so every left edge lines up. Spacing is on an 8px scale.
+   Desktop: brand | Quick Links | Degrees + Resources | Contact. Tablet: brand and Contact,
+   then three link columns. Phone: 2 x 2 buttons, links in two columns, Contact full width. */
+footer.ft{--fg:24px;background:var(--paper);color:var(--muted);border-top:1px solid var(--line);font-size:14px;line-height:1.43;padding:56px 0 0}
+footer.ft p{margin:0}
+/* follow band */
+.fsoc .fsh{font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.fsoc .fsub{margin-top:8px;font-size:16px;color:var(--muted)}
+footer.ft .follow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--fg);margin-top:24px;width:auto}
+footer.ft .follow a{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;height:52px;min-height:0;padding:0 16px;border-radius:999px;border:1.5px solid var(--c);background:#fff;color:var(--c);font-size:16px;font-weight:600;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+footer.ft .follow a::before{width:20px;height:20px}
+footer.ft .follow a.yt{background:var(--c);color:#fff;box-shadow:0 6px 16px -8px rgba(209,18,18,.6)}
+footer.ft .follow a:hover{background:var(--c);color:#fff;transform:translateY(-1px)}
+footer.ft .follow a.yt:hover{background:#B00E0E;border-color:#B00E0E}
+.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px var(--fg);margin-top:48px;padding-top:40px;border-top:1px solid var(--line);align-items:start}
+/* brand */
+.flogo{display:inline-block;font-family:var(--display);font-size:17px;font-weight:700;line-height:1.3;letter-spacing:-.02em;color:var(--navy);text-decoration:none}
+.flogo{padding:11px 0;margin:-11px 0}  /* 44px tap area on phones, same look */
+.flogo span{display:block;font-size:14px;font-weight:500;letter-spacing:0;color:var(--muted)}
+.fbrand>p{margin-top:8px;color:var(--muted);text-wrap:balance}
+.fclaims{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.fclaims li{position:relative;padding-left:20px;font-size:13px;line-height:20px;color:var(--ink);white-space:nowrap}
+.fclaims li::before{content:"";position:absolute;left:3px;top:5px;width:4px;height:8px;border-right:1.75px solid var(--navy);border-bottom:1.75px solid var(--navy);transform:rotate(45deg)}
+/* link columns */
+.fstack{display:flex;flex-direction:column;gap:24px}
+.fcolm{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.fcolm>b{display:block;font-family:var(--display);font-size:13px;font-weight:600;line-height:20px;letter-spacing:0;color:var(--ink);margin-bottom:8px}
+.fcolm a:not(.wabtn){box-sizing:border-box;display:flex;align-items:center;min-height:32px;min-width:44px;color:var(--muted);text-decoration:none;font-size:14px;line-height:20px}
+.fcolm a:not(.wabtn):hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+/* contact: number and button share one left edge, the button fills the column */
+footer.ft .fphone{display:block;font-size:17px;font-weight:600;line-height:24px;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:0;white-space:nowrap}
+footer.ft .wabtn{box-sizing:border-box;display:flex;justify-content:center;width:100%;height:44px;margin-top:12px;padding:0 16px;font-size:15px;line-height:1;white-space:nowrap}
+/* closing bar: a thin line inside the content width, then the note and the copyright */
+.fbar{margin-top:48px;padding:24px 0 32px;border-top:1px solid var(--line);font-size:12px;line-height:18px;color:var(--muted)}
+.fbar .fnote{max-width:880px}
+.fbar .fcopy{margin-top:8px;color:var(--ink)}
+.fbar .fnote{text-wrap:pretty}
+.fcopy a{color:var(--link);font-weight:600;text-underline-offset:3px}
+.fsep{margin:0 8px;color:var(--muted)}
+.fnw{white-space:nowrap}
 @media (max-width:1140px) and (min-width:901px){
-  .fbrand{grid-column:1 / -1}
-  .ftop{grid-template-columns:minmax(0,1fr) minmax(0,1fr) max-content}
+  footer.ft .wabtn{font-size:14px;padding:0 12px}
 }
-@media (max-width:900px){
-  .ftop{grid-template-columns:1fr 1fr}
-  .fbrand{grid-column:1 / -1}
-  .ftop>.fcolm:last-child{grid-column:1 / -1}
+/* Contact on tablet and computer (owner, 2026-12-23): the number and the WhatsApp button are exactly the same width */
+@media (min-width:601px){
+  .fcon{justify-self:start;width:max-content;max-width:100%}
+  footer.ft .fphone{font-size:23px;line-height:30px;letter-spacing:-.01em}
+  footer.ft .wabtn{font-size:14px;padding:0 14px}
+}
+@media (max-width:900px) and (min-width:601px){
+  footer.ft{--fg:16px}
+  footer.ft .follow a{gap:6px;padding:0 10px;font-size:15px}
+  .fstack{display:contents}
+  .fbrand{grid-column:1 / 3;grid-row:1}
+  .fcon{grid-column:3 / 5;grid-row:1}
 }
 @media (max-width:600px){
-  .ftop{gap:30px 24px}
+  footer.ft{--fg:12px;padding-top:32px}
+  .fsoc .fsh{font-size:24px}
+  .fsoc .fsub{font-size:15px}
+  footer.ft .follow{grid-template-columns:1fr 1fr;margin-top:16px}
+  footer.ft .follow a{height:48px;font-size:15px}
+  .fgrid{grid-template-columns:1fr 1fr;row-gap:32px;margin-top:32px;padding-top:24px}
+  .fbrand,.fcon{grid-column:1 / -1}
+  .flogo span{display:inline;margin-left:4px}
+  .fbrand>p{margin-top:4px}
+  .fclaims{margin-top:12px}
+  .fstack{gap:16px}
+  /* 44px tap boxes, 40px apart (2px overlap above and below) */
+  .fcolm>b{margin-bottom:4px}
+  .fcolm a:not(.wabtn){height:44px;min-height:0;margin:-2px 0;font-size:15px}
+  footer.ft .wabtn{height:48px}
+  .fbar{margin-top:32px;padding:24px 0 max(32px,env(safe-area-inset-bottom))}
+  .fsep{display:none}
+  .fdes{display:block;margin-top:4px}
 }
-@media (min-width:1141px){
-  .ftop{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) max-content}
+@media (prefers-reduced-motion:reduce){
+  footer.ft .follow a,footer.ft .wabtn{transition:none}
+  footer.ft .follow a:hover,footer.ft .wabtn:hover{transform:none}
 }
 
 /* ---------- Motion ---------- */
@@ -614,8 +665,6 @@ footer.ft .fphone,footer.ft .wabtn{white-space:nowrap}
    Each link gets at least 44px to tap. Extra padding is cancelled by a negative margin, or the
    background is clipped back to its old size, so nothing moves or changes on screen. */
 .crumb a{padding:11px 0;margin:-5px 0}
-.fcolm a:not(.wabtn){padding:10px 0;margin:-2px 0;min-width:44px}
-nav.fcolm a:not(.wabtn){box-sizing:border-box;height:44px;padding-block:0;margin-block:-2.242px;display:flex;align-items:center}
 .crow a{padding:10px 0;margin:-10px 0}
 .morelink{padding:9px 0;margin-top:27px;margin-bottom:-1px}
 .req .mlink{border:1px solid transparent;background-clip:padding-box;margin:11px -1px -1px}
@@ -792,33 +841,6 @@ html:not(.js) .fsearch{display:none}
   .follow a:hover,.cbox .sb:hover{transform:none}
 }
 
-/* ---------- Footer: brand and follow buttons, three link columns, contact, then the closing bar ---------- */
-footer.ft{padding:64px 0 0}
-.fcolm b{font-family:var(--display);font-size:19px;font-weight:700;letter-spacing:-.01em;color:var(--navy);margin-bottom:10px}
-.fbrand .fhead{margin-top:26px}
-.fbrand .follow{margin-top:12px;max-width:340px}
-.fbar{margin-top:56px;padding:22px 0 26px;background:var(--bluetint);border-top:1px solid var(--line);text-align:center;font-size:14px}
-.fbar p{margin:0}
-.fcopy{font-size:15px;color:var(--ink)}
-.fcopy a{color:var(--link);font-weight:600;text-underline-offset:3px}
-.fsep{margin:0 6px;color:var(--muted)}
-.fbar .fnote{max-width:760px;margin:8px auto 0;font-size:13px}
-@media (min-width:1141px){
-  .ftop{grid-template-columns:minmax(310px,2fr) repeat(3,minmax(0,1fr)) max-content;column-gap:36px}
-}
-@media (max-width:1140px) and (min-width:901px){
-  .ftop{grid-template-columns:repeat(3,minmax(0,1fr)) max-content}
-}
-@media (max-width:900px){
-  .ftop>.fcolm:last-child{grid-column:1 / -1}
-  .fbrand .follow{max-width:none}
-}
-@media (max-width:600px){
-  .ftop{grid-template-columns:1fr 1fr}
-  .fbar{margin-top:40px}
-  .fsep{display:none}
-  .fdes{display:block;margin-top:2px}
-}
 @media (max-width:600px){
   .cbox .sb{min-width:0;padding:16px 8px}
   .cbox .sb b{flex-direction:column;gap:6px;font-size:19px}
