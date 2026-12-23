@@ -24,7 +24,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/css/site.be00ff4aef.css">
+<link rel="stylesheet" href="/css/site.8ef8ab205d.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S53CW1VTZ5"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());var gaPage=location.origin+'/'+(location.pathname.replace(/^\/|\/$/g,'')||'home');gtag('set',{page_location:gaPage});gtag('config','G-S53CW1VTZ5',{page_location:gaPage});</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.aqibinkorea.com/"},{"@type":"ListItem","position":2,"name":"Universities","item":"https://www.aqibinkorea.com/universities/"},{"@type":"ListItem","position":3,"name":"Ulsan National Institute of Science and Technology (UNIST)","item":"https://www.aqibinkorea.com/uni-unist/"}]}]}</script>
@@ -45,7 +45,7 @@
   </nav>
 </div></div>
 <main>
-<section class="page on" id="p-uni-unist" data-nav="universities"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="/universities/">Universities</a><span>Ulsan National Institute of Science and Technology (UNIST)</span></nav><header class="ph"><span class="logo lgc lg-unist" role="img" aria-label="Ulsan National Institute of Science and Technology (UNIST) logo"></span><p class="city">Ulsan</p><h1>Ulsan National Institute of Science and Technology (UNIST)</h1><p class="sub">Choose a degree to see its courses, fees and requirements.</p></header><div class="tiles" data-passed-last><a class="tile" href="/uni-unist-bachelors/"><h3 class="pre">Bachelors</h3><p class="tm">15 courses</p><p class="tm">Mechanical Engineering, Materials Science and Engineering, Energy and Chemical Engineering and more</p><p class="td"><span class="lbl">Deadline</span><span class="dl" data-date="2027-01-22">Jan 22, 2027</span></p><span class="go">View courses</span></a><a class="tile" href="/uni-unist-masters-phd/"><h3 class="pre">Masters &amp; PhD</h3><p class="tm">17 courses</p><p class="tm">Mechanical Engineering, Materials Science and Engineering, Energy and Chemical Engineering and more</p><p class="td"><span class="lbl">Deadline</span><span class="dl" data-date="2026-10-15">Oct 15, 2026</span></p><span class="go">View courses</span></a></div><div class="gstrip"><h2>Before you apply</h2><div class="fchips"><a href="/check-a-university/">Check this university</a><a href="/visa/">Student visa (D-2)</a><a href="/cost/">Cost of living in Korea</a><a href="/earnings/">Part-time work and earnings</a><a href="/language-tests/">Language tests</a><a href="/dormitory/">Dormitories</a><a href="/guides/">All guides</a></div></div></div></section>
+<section class="page on" id="p-uni-unist" data-nav="universities"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="/universities/">Universities</a><span>Ulsan National Institute of Science and Technology (UNIST)</span></nav><header class="ph"><span class="logo lgc lg-unist" role="img" aria-label="Ulsan National Institute of Science and Technology (UNIST) logo"></span><p class="city">Ulsan</p><h1>Ulsan National Institute of Science and Technology (UNIST)</h1><p class="sub">Choose a degree to see its courses, fees and requirements.</p></header><div class="tiles" data-passed-last><a class="tile" href="/uni-unist-bachelors/"><h3 class="pre">Bachelors</h3><p class="tm">15 courses</p><p class="tm">Mechanical Engineering, Materials Science and Engineering, Energy and Chemical Engineering and more</p><p class="td"><span class="lbl">Deadline</span><span class="itk">September 2027 intake</span><span class="dl" data-date="2027-01-22">Jan 22, 2027</span></p><span class="go">View courses</span></a><a class="tile" href="/uni-unist-masters-phd/"><h3 class="pre">Masters &amp; PhD</h3><p class="tm">17 courses</p><p class="tm">Mechanical Engineering, Materials Science and Engineering, Energy and Chemical Engineering and more</p><p class="td"><span class="lbl">Deadline</span><span class="itk">March 2027 intake</span><span class="dl" data-date="2026-10-15">Oct 15, 2026</span></p><span class="go">View courses</span></a></div><div class="gstrip"><h2>Before you apply</h2><div class="fchips"><a href="/check-a-university/">Check this university</a><a href="/visa/">Student visa (D-2)</a><a href="/cost/">Cost of living in Korea</a><a href="/earnings/">Part-time work and earnings</a><a href="/language-tests/">Language tests</a><a href="/dormitory/">Dormitories</a><a href="/guides/">All guides</a></div></div></div></section>
 </main>
 
 <aside class="ytpop" id="ytpop" aria-label="Subscribe on YouTube">
@@ -100,7 +100,7 @@
     </div>
   </div>
   <div class="fbar">
-    <p class="fnote">Program data: 2027 MARCH AVAILABLE UNIVERSITIES &amp; PROGRAMS. Fees, scholarships and deadlines are shown exactly as listed and can change; confirm before you apply. This website counts visits and clicks with Google Analytics.</p>
+    <p class="fnote">Program data: 2027 MARCH &amp; SEPTEMBER AVAILABLE UNIVERSITIES &amp; PROGRAMS. Fees, scholarships and deadlines are shown exactly as listed and can change; confirm before you apply. This website counts visits and clicks with Google Analytics.</p>
     <p class="fcopy">&copy; <span id="fyear">2026</span> Study In Korea with Muhammad Aqib Khan. <span class="fnw">All Rights Reserved.</span> <span class="fsep" aria-hidden="true">|</span> <span class="fdes">Designed by <a href="https://www.linkedin.com/in/muhammad-aqib-khan-01b7a4254/" target="_blank" rel="noopener">Muhammad Aqib Khan</a></span></p>
   </div>
 </div></footer>
@@ -136,21 +136,29 @@
   $('.apply[data-date]').forEach(function (box) {
     var n = daysLeft(box.getAttribute('data-date'));
     if (n !== null && n < 0) box.classList.add('closed');
+    var o = daysLeft(box.getAttribute('data-opens'));  // opening day still ahead
+    if (o !== null && o > 0) box.classList.add('soon');
   });
   // Lists marked data-passed-last keep their order, but entries whose deadline has passed move to the end.
   $('[data-passed-last]').forEach(function (list) {
     var items = Array.prototype.slice.call(list.children);
     var passed = items.filter(function (it) {
-      var d = it.getAttribute('data-date') || (it.querySelector('.dl[data-date]') || {getAttribute: function () { return ''; }}).getAttribute('data-date');
-      var n = daysLeft(d);
-      return n !== null && n < 0;
+      // a university with two intakes has two dates: it has passed only when both have
+      var ds = it.hasAttribute('data-date') ? [it.getAttribute('data-date')] : $('.dl[data-date]', it).map(function (e) { return e.getAttribute('data-date'); });
+      return ds.length > 0 && ds.every(function (d) { var n = daysLeft(d); return n !== null && n < 0; });
     });
     passed.forEach(function (it) { list.appendChild(it); });
   });
 
-  // Home: the first 6 universities (open deadlines first), the rest one tap away (all show without scripts).
-  (function () {
-    var grid = document.querySelector('#p-home .ugrid'), btn = byId('unimore');
+  // Home: universities by intake. A group whose deadlines have all passed moves below one that is still open.
+  $('.igroups').forEach(function (box) {
+    Array.prototype.slice.call(box.children).filter(function (g) {
+      return $('.dl[data-date]', g).every(function (e) { return daysLeft(e.getAttribute('data-date')) < 0; });
+    }).reverse().forEach(function (g) { box.appendChild(g); });  // all passed: latest intake first
+  });
+  // In each group the first 6 (open deadlines first), the rest one tap away (all show without scripts).
+  $('.igroup').forEach(function (g) {
+    var grid = g.querySelector('.ugrid'), btn = g.querySelector('.umore button');
     if (!grid || !btn || grid.children.length <= 6) return;
     var rest = Array.prototype.slice.call(grid.children, 6);
     rest.forEach(function (t) { t.hidden = true; });
@@ -160,7 +168,7 @@
       btn.parentNode.removeChild(btn);
       var a = rest[0].querySelector('a') || rest[0]; if (a.focus) a.focus({preventScroll: true});
     });
-  })();
+  });
 
   /* ---------- reveal on scroll (content stays visible if this cannot run) ---------- */
   var REVEAL = '.band .wrap > h2, .band .wrap > .kick, .band .wrap > .bsub, .band .wrap > .subh, .bhead, .hwc, .hownote, ' +

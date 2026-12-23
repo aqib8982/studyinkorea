@@ -963,6 +963,17 @@ html:not(.js) .fsearch{display:none}
 /* YouTube pop-up waits on phones until the first screen is scrolled past */
 .ytpop.wait{display:none}
 
+/* ---------- intakes (2026-12-24): which intake a deadline is for ---------- */
+.itk{font-size:14px;font-weight:600;color:var(--navy)}
+.ucard .td .itk{width:100%}
+.ucard .td+.td{margin-top:14px;padding-top:12px}
+.hfacts{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 8px}
+.hfacts li:last-child{grid-column:1/-1}
+.itn{margin:8px 0 0;max-width:22em;font-size:14px;line-height:1.5;color:var(--muted)}
+.igroup .umore:has(button[hidden]){display:none}
+.apsoon,.apply.soon .apopen{display:none}
+.apply.soon .apsoon{display:inline}
+
 /* university logos (generated from data/programs.json) */
 .lg-tongmyong{aspect-ratio:420/128;background-image:url(../assets/logos/tongmyong.b8edf452bd.png);background-image:image-set(url(../assets/logos/tongmyong.698d48471f.webp) type("image/webp"),url(../assets/logos/tongmyong.b8edf452bd.png) type("image/png"))}
 .lg-dong-a{aspect-ratio:420/116;background-image:url(../assets/logos/dong-a.23d16d0d65.png);background-image:image-set(url(../assets/logos/dong-a.9aede9d8ce.webp) type("image/webp"),url(../assets/logos/dong-a.23d16d0d65.png) type("image/png"))}
