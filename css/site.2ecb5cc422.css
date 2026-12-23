@@ -920,6 +920,9 @@ html:not(.js) .fsearch{display:none}
 .gbtns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 4px}
 .gnote{color:var(--red);font-weight:700}
 .gfoot{font-size:15px;color:var(--muted)}
+/* Important warning inside a guide (owner, 2026-12-23) */
+.gwarn{margin:20px 0;padding:16px 20px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:14px;font-size:17px;line-height:1.55;color:var(--ink)}
+.gwarn b{color:var(--red)}
 #p-visa-documents .gtw td:not(:first-child),#p-visa-documents .gtw th:not(:first-child){text-align:center;width:13%}
 @media (max-width:600px){
   #p-visa-documents .gtw table,#p-tb-test .gtw table,#p-language-tests .gtw table{min-width:0}
