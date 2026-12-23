@@ -321,7 +321,7 @@ def page_guide(G, g, site, thumbs, picture):
         video = f'<div class="gvid">{video_card(vids[g["video"]], thumbs, " lv", True)}</div>'
     sources = "".join(f'<li><a href="{attr(x["url"])}">{esc(x["name"])}</a></li>' for x in g.get("sources", []))
     rel = [x for x in G["guides"] if x["slug"] in g.get("related", [])]
-    related = ('<p class="sib">Related: ' + "".join(f'<a href="#{x["slug"]}">{esc(x["chip"])}</a>' for x in rel)
+    related = ('<p class="sib">Related: ' + " ".join(f'<a href="#{x["slug"]}">{esc(x["chip"])}</a>' for x in rel)
                + "</p>") if rel else ""
     return (f'<section class="page" id="p-{g["slug"]}" data-nav="guides"><div class="wrap">'
             f'<nav class="crumb" aria-label="Breadcrumb"><a href="#guides">Guides</a><span>{esc(group["title"])}</span></nav>'

@@ -193,29 +193,29 @@
       {
        "name": "Global Media (GM)",
        "details": [],
-       "tuition_krw": "3,857,000 KRW",
-       "tuition_usd": "2,900 USD",
+       "tuition_krw": "First Semester:\n3,653,500 KRW\n\nFrom 2nd Semester:\n3,495,300 KRW",
+       "tuition_usd": "First Semester:\n2,700 USD\n\nFrom 2nd Semester:\n2,600 USD",
        "tuition_combined": null
       },
       {
        "name": "Global Advanced Integrated Engineering (GAIE)",
        "details": [],
-       "tuition_krw": "4,608,800 KRW",
-       "tuition_usd": "3,500 USD",
+       "tuition_krw": "First Semester:\n4,608,800 KRW\n\nFrom 2nd Semester:\n4,450,600 KRW",
+       "tuition_usd": "First Semester:\n3,500 USD\n\nFrom 2nd Semester:\n3,300 USD",
        "tuition_combined": null
       },
       {
        "name": "Global IT (GIT)",
        "details": [],
-       "tuition_krw": "4,608,800 KRW",
-       "tuition_usd": "3,500 USD",
+       "tuition_krw": "First Semester:\n4,608,800 KRW\n\nFrom 2nd Semester:\n4,450,600 KRW",
+       "tuition_usd": "First Semester:\n3,500 USD\n\nFrom 2nd Semester:\n3,300 USD",
        "tuition_combined": null
       }
      ],
      "facts": {
       "requirements": [
        {
-        "value": "• High School/Equivalent Completion\n• IELTS 5.5 or iBT TOEFL 59"
+        "value": "• High School/Equivalent Completion\n• IELTS 5.5 / iBT TOEFL 3.5 (59 for tests taken on or before 20 January 2026) / New TEPS 202"
        }
       ],
       "application_fee": [
@@ -231,7 +231,7 @@
       ],
       "scholarship": [
        {
-        "value": "First Semester:\n• IELTS 5.5 / iBT TOEFL 3.5 = 15% scholarship\n• IELTS 6.0 / iBT TOEFL 4.0 = 25%  scholarship\n• IELTS 6.5 / iBT TOEFL 4.5 = 50% scholarship\n• IELTS 7.0 / iBT TOEFL 5.0 = 100% scholarship\n\nFrom 2nd Semester:\n• All international students = 25% scholarship\n• Top 40% ranking = 40% scholarship\n• Top 20% ranking = 60% scholarship\n• Top 5% ranking = 100% scholarship"
+        "value": "First Semester:\n• IELTS 5.5 / iBT TOEFL 3.5 = 15% scholarship\n• IELTS 6.0 / iBT TOEFL 4.0 = 25%  scholarship\n• IELTS 6.5 / iBT TOEFL 4.5 = 50% scholarship\n• IELTS 7.0 / iBT TOEFL 5.0 = 100% scholarship\n\nFrom 2nd Semester:\n• GPA 3.0 or higher in previous semester = 25% scholarship\n• Top 40% ranking = 40% scholarship\n• Top 20% ranking = 60% scholarship\n• Top 5% ranking = 100% scholarship"
        }
       ],
       "visa_from_korea": [
@@ -241,7 +241,7 @@
       ],
       "dormitory": [
        {
-        "value": "Available\n\n• Male: 1,070,000 KRW (approx. 900 USD)\n• Female: 939,000 KRW (approx. 800 USD)\nFor 1 semester (around 4 months)\n\nNo kitchen/cooking facility at all\n\nMeals available optionally (additional charge)"
+        "value": "Available\n\n• Male: 1,070,000 KRW (approx. 900 USD)\n• Female: 939,000 KRW (approx. 800 USD)\nFor 1 semester (around 4 months)\n2026 rates\n\nNo kitchen/cooking facility at all\n\nMeals available optionally (additional charge)"
        }
       ]
      }
@@ -280,7 +280,7 @@
        "tuition_combined": null
       },
       {
-       "name": "Public Policy and Public Relations (★PhD Only)",
+       "name": "Public Policy and Public Relation",
        "details": [],
        "tuition_krw": "Masters Program:\n4,618,000 KRW\n\nPhD Program:\n4,799,000 KRW",
        "tuition_usd": "Masters Program:\n3,500 USD\n\nPhD Program:\n3,600 USD",
@@ -292,6 +292,20 @@
         "• Industrial Society Major",
         "• Social Class and Social Change Major"
        ],
+       "tuition_krw": "Masters Program:\n4,618,000 KRW\n\nPhD Program:\n4,799,000 KRW",
+       "tuition_usd": "Masters Program:\n3,500 USD\n\nPhD Program:\n3,600 USD",
+       "tuition_combined": null
+      },
+      {
+       "name": "Tourism Management",
+       "details": [],
+       "tuition_krw": "Masters Program:\n4,618,000 KRW\n\nPhD Program:\n4,799,000 KRW",
+       "tuition_usd": "Masters Program:\n3,500 USD\n\nPhD Program:\n3,600 USD",
+       "tuition_combined": null
+      },
+      {
+       "name": "Musicology and Culture",
+       "details": [],
        "tuition_krw": "Masters Program:\n4,618,000 KRW\n\nPhD Program:\n4,799,000 KRW",
        "tuition_usd": "Masters Program:\n3,500 USD\n\nPhD Program:\n3,600 USD",
        "tuition_combined": null
@@ -309,10 +323,80 @@
        "tuition_combined": null
       },
       {
+       "name": "Chemistry",
+       "details": [],
+       "tuition_krw": "Masters Program:\n5,480,000 KRW\n\nPhD Program:\n5,765,000 KRW",
+       "tuition_usd": "Masters Program:\n4,100 USD\n\nPhD Program:\n4,300 USD",
+       "tuition_combined": null
+      },
+      {
        "name": "Fashion and Textiles",
        "details": [],
        "tuition_krw": "Masters Program:\n5,480,000 KRW\n\nPhD Program:\n5,765,000 KRW",
        "tuition_usd": "Masters Program:\n4,100 USD\n\nPhD Program:\n4,300 USD",
+       "tuition_combined": null
+      },
+      {
+       "name": "Data Sciences and Convergence",
+       "details": [],
+       "tuition_krw": "Masters Program:\n5,480,000 KRW\n\nPhD Program:\n5,765,000 KRW",
+       "tuition_usd": "Masters Program:\n4,100 USD\n\nPhD Program:\n4,300 USD",
+       "tuition_combined": null
+      },
+      {
+       "name": "Architectural Engineering",
+       "details": [],
+       "tuition_krw": "Masters Program:\n6,149,000 KRW\n\nPhD Program:\n6,478,000 KRW",
+       "tuition_usd": "Masters Program:\n4,600 USD\n\nPhD Program:\n4,900 USD",
+       "tuition_combined": null
+      },
+      {
+       "name": "Architecture",
+       "details": [],
+       "tuition_krw": "Masters Program:\n6,149,000 KRW\n\nPhD Program:\n6,478,000 KRW",
+       "tuition_usd": "Masters Program:\n4,600 USD\n\nPhD Program:\n4,900 USD",
+       "tuition_combined": null
+      },
+      {
+       "name": "Civil Engineering",
+       "details": [],
+       "tuition_krw": "Masters Program:\n6,149,000 KRW\n\nPhD Program:\n6,478,000 KRW",
+       "tuition_usd": "Masters Program:\n4,600 USD\n\nPhD Program:\n4,900 USD",
+       "tuition_combined": null
+      },
+      {
+       "name": "Mechanical Engineering",
+       "details": [],
+       "tuition_krw": "Masters Program:\n6,149,000 KRW\n\nPhD Program:\n6,478,000 KRW",
+       "tuition_usd": "Masters Program:\n4,600 USD\n\nPhD Program:\n4,900 USD",
+       "tuition_combined": null
+      },
+      {
+       "name": "Chemical Engineering",
+       "details": [],
+       "tuition_krw": "Masters Program:\n6,149,000 KRW\n\nPhD Program:\n6,478,000 KRW",
+       "tuition_usd": "Masters Program:\n4,600 USD\n\nPhD Program:\n4,900 USD",
+       "tuition_combined": null
+      },
+      {
+       "name": "Industrial Management Engineering",
+       "details": [],
+       "tuition_krw": "Masters Program:\n6,149,000 KRW\n\nPhD Program:\n6,478,000 KRW",
+       "tuition_usd": "Masters Program:\n4,600 USD\n\nPhD Program:\n4,900 USD",
+       "tuition_combined": null
+      },
+      {
+       "name": "Environmental Engineering",
+       "details": [],
+       "tuition_krw": "Masters Program:\n6,149,000 KRW\n\nPhD Program:\n6,478,000 KRW",
+       "tuition_usd": "Masters Program:\n4,600 USD\n\nPhD Program:\n4,900 USD",
+       "tuition_combined": null
+      },
+      {
+       "name": "Energy and Mineral Resources Engineering",
+       "details": [],
+       "tuition_krw": "Masters Program:\n6,149,000 KRW\n\nPhD Program:\n6,478,000 KRW",
+       "tuition_usd": "Masters Program:\n4,600 USD\n\nPhD Program:\n4,900 USD",
        "tuition_combined": null
       },
       {
@@ -325,7 +409,7 @@
        "tuition_combined": null
       },
       {
-       "name": "Smart Convergence System Engineering",
+       "name": "Smart Convergence Systems Engineering",
        "details": [
         "• Industrial & Management Engineering Major",
         "• Mechanical Engineering Major",
@@ -340,12 +424,26 @@
        "tuition_krw": "Masters Program:\n6,149,000 KRW\n\nPhD Program:\n6,478,000 KRW",
        "tuition_usd": "Masters Program:\n4,600 USD\n\nPhD Program:\n4,900 USD",
        "tuition_combined": null
+      },
+      {
+       "name": "AX Advanced Convergence Engineering",
+       "details": [],
+       "tuition_krw": null,
+       "tuition_usd": null,
+       "tuition_combined": "Confirm with the university"
+      },
+      {
+       "name": "Design (Industrial Design)",
+       "details": [],
+       "tuition_krw": null,
+       "tuition_usd": null,
+       "tuition_combined": "Confirm with the university"
       }
      ],
      "facts": {
       "requirements": [
        {
-        "value": "Masters Program:\n• Bachelors Degree/Equivalent\n• IELTS 5.5 / iBT TOEFL 59\n\nPhD Program:\n• Bachelor’s Degree/Equivalent\n• Masters Degree/Equivalent\n• IELTS 5.5 / iBT TOEFL 59\n• Research Proposal\n• List of Research Output (if applicable)"
+        "value": "Masters Program:\n• Bachelors Degree/Equivalent\n• IELTS 5.5 / iBT TOEFL 3.5 (59 for tests taken on or before 20 January 2026) / New TEPS 202\n\nPhD Program:\n• Bachelor’s Degree/Equivalent\n• Masters Degree/Equivalent\n• IELTS 5.5 / iBT TOEFL 3.5 (59 for tests taken on or before 20 January 2026) / New TEPS 202\n• Research Proposal\n• List of Research Output (if applicable)"
        }
       ],
       "application_fee": [
@@ -362,17 +460,17 @@
       ],
       "scholarship": [
        {
-        "value": "• IELTS 5.5 / iBT TOEFL 59 (3.5) = 50% scholarship\n• IELTS 6.5 / iBT TOEFL 86 (4.5) = 70% scholarship"
+        "value": "• IELTS 5.5 / iBT TOEFL 59 (3.5) = 50% scholarship\n• IELTS 6.5 / iBT TOEFL 86 (4.5) = 70% scholarship\n• Not eligible for 50% or 70%, but recommended by the department = 25% scholarship\n\nTo keep the scholarship:\n• GPA 85 or higher and no F or U in previous semester"
        }
       ],
       "visa_from_korea": [
        {
-        "value": "Available\n(E-Visa)\n\nVisa fee applies"
+        "value": "Available\n(E-Visa)\n\nDong-A supports the e-visa only for applicants through an affiliated agency\n\nVisa fee applies"
        }
       ],
       "dormitory": [
        {
-        "value": "Available\n\n• Male: 1,070,000 KRW (approx. 900 USD)\n• Female: 939,000 KRW (approx. 800 USD)\nFor 1 semester (around 4 months)\n\nNo kitchen/cooking facility at all\n\nMeals available optionally (additional charge)"
+        "value": "Available\n\n• Male: 1,070,000 KRW (approx. 900 USD)\n• Female: 939,000 KRW (approx. 800 USD)\nFor 1 semester (around 3 months)\n2026 rates\n\nNo kitchen/cooking facility at all\n\nMeals available optionally (additional charge)"
        }
       ]
      }

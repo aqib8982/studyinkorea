@@ -263,7 +263,7 @@
     },
     {
      "h": "Documents for the embassy in Pakistan",
-     "html": "<p>The full document list for Bachelor's, Master's and PhD, with the police certificate, apostille, bank balance certificate and bank statements, sponsor affidavit, tuition fee receipt and TB test, is on its own page:</p><p class=\"gbtns\"><a class=\"btn red\" href=\"#visa-documents\">Visa documents from Pakistan</a><a class=\"btn\" href=\"#tb-test\">TB test and medical centres</a></p>"
+     "html": "<p>The full document list for Bachelor's, Master's and PhD, with the police certificate, apostille, bank balance certificate and bank statements, sponsor affidavit, tuition fee receipt and TB test, is on its own page:</p><p class=\"gbtns\"><a class=\"btn red\" href=\"#visa-documents\">Visa documents from Pakistan</a><a class=\"btn\" href=\"#tb-test\">TB test and medical centres</a><a class=\"btn\" href=\"#korea-visa-status-check\">Check your visa status</a></p>"
     },
     {
      "h": "After you arrive",
@@ -296,7 +296,8 @@
    "related": [
     "visa-documents",
     "tb-test",
-    "cost"
+    "cost",
+    "korea-visa-status-check"
    ],
    "checked": "2026-12-15"
   },
@@ -450,6 +451,52 @@
    "related": [
     "visa-documents",
     "visa"
+   ]
+  },
+  {
+   "slug": "korea-visa-status-check",
+   "group": "visa",
+   "chip": "Visa status check",
+   "title": "Korea visa status check",
+   "sub": "How Pakistani students check a Korean student visa on visa.go.kr.",
+   "keywords": "visa status check track application visa.go.kr korea visa portal approved grant notice print",
+   "checked": "2026-12-23",
+   "quick": "<p>You can check your visa application online at www.visa.go.kr, the Korea Visa Portal, under the \"Check/Issue\" menu. Keep your passport with you. The Korean Embassy in Pakistan says processing takes at least 8 weeks.</p><p class=\"qsrc\">Source: <a href=\"https://overseas.mofa.go.kr/pk-en/brd/m_3158/view.do?seq=755072&page=1\">Korean Embassy in Pakistan</a></p>",
+   "sections": [
+    {
+     "h": "How to check",
+     "html": "<p>The embassy in Pakistan names only the \"Check/Issue\" menu. The steps below come from other Korean embassies, so your screen may look a little different.</p><ol><li>Go to www.visa.go.kr and choose English.</li><li>Open \"Check Application Status &amp; Print\".</li><li>Choose \"Diplomatic Office\" as the application type.</li><li>Enter your passport number, your name in English and your date of birth.</li><li>Click \"Search\".</li></ol><p>Type your name exactly as it appears in your passport.</p>"
+    },
+    {
+     "h": "What you may see",
+     "html": "<p>Other Korean missions show results such as \"Application received\" and \"Approved\". If you see no change, wait and check again later.</p>"
+    },
+    {
+     "h": "If your visa is approved",
+     "html": "<p>On the result screen, a certificate button becomes active. Click it and print the \"Visa Grant Notice\". You can print it in colour or black and white. You show it with your passport at immigration.</p><p>Checking your status does not speed up your application. Rules can change, so confirm with the embassy.</p>"
+    }
+   ],
+   "sources": [
+    {
+     "name": "Korean Embassy in Pakistan: visa notice (the \"Check/Issue\" menu; processing at least 8 weeks)",
+     "url": "https://overseas.mofa.go.kr/pk-en/brd/m_3158/view.do?seq=755072&page=1"
+    },
+    {
+     "name": "Korean Embassy in Finland: checking status and printing the Visa Grant Notice",
+     "url": "https://overseas.mofa.go.kr/fi-en/brd/m_9574/view.do?seq=754936&page=1"
+    },
+    {
+     "name": "Korean Consulate in Chicago: fields to enter and results shown",
+     "url": "https://overseas.mofa.go.kr/us-chicago-en/brd/m_26753/view.do?seq=19"
+    },
+    {
+     "name": "Korean Consulate in Atlanta: showing the notice with your passport",
+     "url": "https://overseas.mofa.go.kr/us-atlanta-en/brd/m_4849/view.do?seq=11"
+    }
+   ],
+   "related": [
+    "visa",
+    "visa-documents"
    ]
   }
  ]
