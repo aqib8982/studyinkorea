@@ -24,10 +24,10 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/css/site.8ef8ab205d.css">
+<link rel="stylesheet" href="/css/site.4effd24857.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S53CW1VTZ5"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());var gaPage=location.origin+'/'+(location.pathname.replace(/^\/|\/$/g,'')||'home');gtag('set',{page_location:gaPage});gtag('config','G-S53CW1VTZ5',{page_location:gaPage});</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.aqibinkorea.com/"},{"@type":"ListItem","position":2,"name":"Korea Basics","item":"https://www.aqibinkorea.com/basics/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.aqibinkorea.com/"},{"@type":"ListItem","position":2,"name":"Studying in South Korea: The Basics","item":"https://www.aqibinkorea.com/basics/"}]}]}</script>
 </head>
 <body>
 <div class="nav"><div class="wrap">
@@ -46,7 +46,7 @@
 </div></div>
 <main>
 <section class="page on" id="p-basics" data-nav="guides"><div class="wrap">
-  <header class="ph"><h1>Korea Basics</h1><p class="sub">A short general guide for first-time applicants. It is background reading and is separate from the program list; always confirm current rules with the university or the Korean embassy.</p></header>
+  <header class="ph"><h1>Studying in South Korea: The Basics</h1><p class="sub">A short general guide for first-time applicants. It is background reading and is separate from the program list; always confirm current rules with the university or the Korean embassy.</p></header>
   <div class="cards">
     <div class="card"><h3>The academic year</h3><p>Korean universities run two main semesters. The <b>spring semester starts in March</b> and the <b>fall semester starts in September</b>, with summer and winter vacations in between.</p><p>March is the start of the Korean academic year, so applications for it close in the months before.</p></div>
     <div class="card"><h3>Language tests</h3><p><b>IELTS</b> and <b>TOEFL iBT</b> are the English tests most programs taught in English ask for.</p><p><b>TOPIK</b> is the Test of Proficiency in Korean. It has six levels, with Level 1 the lowest and Level 6 the highest.</p><a class="glink" href="/language-tests/">Read the guide &rsaquo;</a></div>
@@ -64,6 +64,7 @@
     <div><h4>Goseong, Sokcho</h4><p>Neighbouring coastal areas in Gangwon Province on the northeast coast, close to Seoraksan National Park.</p></div>
     <div><h4>Gangneung</h4><p>An east-coast city in Gangwon Province that hosted the ice events of the 2018 Winter Olympics.</p></div>
   </div>
+  <p class="sibt">Next: <a href="/universities/">compare universities</a>, then read the <a href="/visa-documents/">visa documents list</a>.</p>
 </div></section>
 </main>
 
@@ -151,6 +152,8 @@
     el.appendChild(document.createTextNode(' '));
     el.appendChild(flag);
   });
+  // Dated notices (data-until = last day) disappear once that day has passed.
+  $('[data-until]').forEach(function (el) { if (daysLeft(el.getAttribute('data-until')) < 0) el.hidden = true; });
   // "Apply now" boxes: once the deadline on the page has passed, say so and relabel the button.
   $('.apply[data-date]').forEach(function (box) {
     var n = daysLeft(box.getAttribute('data-date'));

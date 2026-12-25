@@ -24,10 +24,10 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/css/site.8ef8ab205d.css">
+<link rel="stylesheet" href="/css/site.4effd24857.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S53CW1VTZ5"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());var gaPage=location.origin+'/'+(location.pathname.replace(/^\/|\/$/g,'')||'home');gtag('set',{page_location:gaPage});gtag('config','G-S53CW1VTZ5',{page_location:gaPage});</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.aqibinkorea.com/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.aqibinkorea.com/courses/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.aqibinkorea.com/"},{"@type":"ListItem","position":2,"name":"Courses in South Korea","item":"https://www.aqibinkorea.com/courses/"}]}]}</script>
 </head>
 <body>
 <div class="nav"><div class="wrap">
@@ -46,7 +46,7 @@
 </div></div>
 <main>
 <section class="page on" id="p-courses" data-nav="courses"><div class="wrap">
-  <header class="ph"><h1>Courses</h1><p class="sub">Search by course name, or narrow the list by location and degree. Select a course to see fees, requirements and scholarships.</p></header>
+  <header class="ph"><h1>Courses in South Korea</h1><p class="sub">Search by course name, or narrow the list by location and degree. Select a course to see fees, requirements and scholarships.</p></header>
   <div class="filters">
     <div class="frow">
       <input id="q" type="search" placeholder="Search courses, e.g. Artificial Intelligence, Business, Hospitality" aria-label="Search courses" autocomplete="off">
@@ -776,6 +776,8 @@ all lectures and research in english daegu gyeongbuk institute of science and te
     el.appendChild(document.createTextNode(' '));
     el.appendChild(flag);
   });
+  // Dated notices (data-until = last day) disappear once that day has passed.
+  $('[data-until]').forEach(function (el) { if (daysLeft(el.getAttribute('data-until')) < 0) el.hidden = true; });
   // "Apply now" boxes: once the deadline on the page has passed, say so and relabel the button.
   $('.apply[data-date]').forEach(function (box) {
     var n = daysLeft(box.getAttribute('data-date'));
