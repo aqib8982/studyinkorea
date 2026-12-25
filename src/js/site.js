@@ -25,6 +25,8 @@
     el.appendChild(document.createTextNode(' '));
     el.appendChild(flag);
   });
+  // Dated notices (data-until = last day) disappear once that day has passed.
+  $('[data-until]').forEach(function (el) { if (daysLeft(el.getAttribute('data-until')) < 0) el.hidden = true; });
   // "Apply now" boxes: once the deadline on the page has passed, say so and relabel the button.
   $('.apply[data-date]').forEach(function (box) {
     var n = daysLeft(box.getAttribute('data-date'));

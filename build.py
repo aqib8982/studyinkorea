@@ -363,14 +363,23 @@ def load_guides():
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"groups": [], "guides": []}
 
 
+def drop_expired(h):
+    """Leave out dated text (data-until, its last day) once that day has passed. site.js hides it between builds."""
+    today = datetime.date.today().isoformat()
+    return re.sub(r'<(div|span) data-until="([0-9-]+)">.*?</\1>|<(div) class="gwarn cal" data-until="([0-9-]+)">.*?</div>',
+                  lambda m: "" if (m.group(2) or m.group(4)) < today else m.group(0), h, flags=re.S)
+
+
 def page_guide(G, g, site, thumbs, picture):
     group = next(x for x in G["groups"] if x["key"] == g["group"])
 
     def figure(f):  # a screenshot of the official source, with the key line highlighted
         return (f'<figure class="gfig">{picture(f["img"], "jpg", alt=f["alt"], extra='loading="lazy"')}'
                 f'<figcaption>{f["caption"]}</figcaption></figure>')
-    body = "".join(f'<h2 class="sh">{esc(sec["h"])}</h2>{sec["html"]}' + (figure(sec["figure"]) if sec.get("figure") else "")
-                   for sec in g.get("sections", []))
+    def section(sec):
+        h = f'<h2 class="sh">{esc(sec["h"])}</h2>{sec["html"]}' + (figure(sec["figure"]) if sec.get("figure") else "")
+        return f'<div data-until="{sec["until"]}">{h}</div>' if sec.get("until") else h
+    body = "".join(section(sec) for sec in g.get("sections", []))
     vids = all_videos(site)
     video = ""
     if g.get("video") in vids:
@@ -379,10 +388,14 @@ def page_guide(G, g, site, thumbs, picture):
     rel = [x for x in G["guides"] if x["slug"] in g.get("related", [])]
     related = ('<p class="sib">Related: ' + " ".join(f'<a href="#{x["slug"]}">{esc(x["chip"])}</a>' for x in rel)
                + "</p>") if rel else ""
-    return (f'<section class="page" id="p-{g["slug"]}" data-nav="guides"><div class="wrap">'
+    if g.get("uni_link"):
+        related += '<p class="sibt"><a href="#universities">See universities in South Korea</a></p>'
+    n = G.get("notices", {}).get(g.get("notice"))  # a dated notice, gone after its last day
+    notice = f'<div class="gwarn cal" data-until="{n["until"]}"><b>{esc(n["h"])}</b> {n["html"]}</div>' if n else ""
+    return drop_expired(f'<section class="page" id="p-{g["slug"]}" data-nav="guides"><div class="wrap">'
             f'<nav class="crumb" aria-label="Breadcrumb"><a href="#guides">Guides</a><span>{esc(group["title"])}</span></nav>'
-            f'<header class="ph"><h1>{esc(g["title"])}</h1><p class="sub">{esc(g["sub"])}</p></header>'
-            f'<div class="guide"><div class="qa"><p class="qal">Quick answer</p>{g["quick"]}</div>'
+            f'<header class="ph"><h1>{esc(g.get("h1", g["title"]))}</h1><p class="sub">{esc(g["sub"])}</p></header>'
+            f'<div class="guide"><div class="qa"><p class="qal">Quick answer</p>{g["quick"]}</div>{notice}'
             f'<div class="story">{body}</div>{video}'
             f'<div class="gsrc"><h2>Sources</h2><ul>{sources}</ul>'
             f'<p>Checked {nice_date(g.get("checked", G["checked"]))}. Rules change, so confirm with the official source before you act.</p></div>'
@@ -409,7 +422,7 @@ def page_guides(G):
     basics = ('<div class="fg"><h3>Korea Basics</h3><p>A short general guide for first-time applicants.</p>'
               '<div class="fchips"><a href="#basics">Open Korea Basics</a></div></div>')
     return ('<section class="page" id="p-guides" data-nav="guides"><div class="wrap">'
-            '<header class="ph"><h1>Guides</h1><p class="sub">Answers to the questions students ask most, '
+            '<header class="ph"><h1>Study in Korea Guides</h1><p class="sub">Answers to the questions students ask most, '
             'written from official sources.</p></header>'
             f'<div class="find gpage">{finder(G, "g", "", basics)}</div></div></section>')
 
@@ -465,7 +478,9 @@ def page_degree(data, key, label):
             f'<nav class="crumb" aria-label="Breadcrumb"><a href="#degrees">Degrees</a><span>{label}</span></nav>'
             f'<header class="ph"><h1>{label} in South Korea</h1><p class="sub">Universities offering {label} programs for '
             f'{esc(intakes_text(intakes(data, [lv for u in data["universities"] for lv in u["levels"] if key in lv["categories"]])))}. Choose one to see its courses.</p></header>'
-            f'<div class="tiles" data-passed-last>{"".join(tiles)}</div></div></section>')
+            f'<div class="tiles" data-passed-last>{"".join(tiles)}</div>'
+            '<p class="sibt">Before you apply: <a href="#visa">student visa</a>, <a href="#cost">cost of living</a> and '
+            '<a href="#language-tests">language tests</a>.</p></div></section>')
 
 
 def fee_summary(p):

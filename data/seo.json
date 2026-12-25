@@ -79,5 +79,9 @@
   "korea-visa-status-check": {
     "title": "Korea Visa Status Check from Pakistan (visa.go.kr)",
     "desc": "How Pakistani students check a Korean student visa on visa.go.kr: what to enter, what the result means and how to print the visa notice."
+  },
+  "korea-visa-refusal": {
+    "title": "Korea Student Visa Refusal: Reasons and How to Avoid It",
+    "desc": "What to check before you apply for a Korean student visa from Pakistan, and when you can apply again after a refusal, with the Korean Embassy's rules."
   }
 }
