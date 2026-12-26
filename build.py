@@ -409,7 +409,7 @@ def page_guide(G, g, site, thumbs, picture):
             f'<div class="guide"><div class="qa"><p class="qal">Quick answer</p>{g["quick"]}</div>{notice}'
             f'<div class="story">{body}</div>{video}'
             f'<div class="gsrc"><h2>Sources</h2><ul>{sources}</ul>'
-            f'<p>Checked {nice_date(g.get("checked", G["checked"]))}. Rules change, so confirm with the official source before you act.</p></div>'
+            f'<p>Checked {nice_date(g.get("checked", G["checked"]))}{"; " + esc(g["checked_note"]) if g.get("checked_note") else ""}. Rules change, so confirm with the official source before you act.</p></div>'
             f'</div>{related}</div></section>')
 
 
