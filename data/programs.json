@@ -82,6 +82,9 @@
       "enrollment_fee": [
        {
         "value": "X"
+       },
+       {
+        "value": "Insurance: 250,000 KRW, included in the tuition invoice"
        }
       ],
       "scholarship": [
@@ -145,6 +148,9 @@
        {
         "krw": "550,000 KRW",
         "usd": "450 USD"
+       },
+       {
+        "value": "Insurance: 250,000 KRW, included in the tuition invoice"
        }
       ],
       "scholarship": [
@@ -494,13 +500,6 @@
       "2027-01-03"
      ],
      "programs": [
-      {
-       "name": "Korean Language and Business",
-       "details": [],
-       "tuition_krw": "3,007,000 KRW",
-       "tuition_usd": "2,300 USD",
-       "tuition_combined": null
-      },
       {
        "name": "Computer Science",
        "details": [],
@@ -1086,7 +1085,7 @@
       ],
       "scholarship": [
        {
-        "value": "First Semester:\n• IELTS 5.5 / iBT TOEFL 71 = 30% scholarship\n• IELTS 6.5 / iBT TOEFL 80 = 50% scholarship\n• IELTS 7.0 / iBT TOEFL 90 = 70% scholarship\n• IELTS 8.0 / iBT TOEFL 100 = 100% scholarship\n\nFrom 2nd Semester:\n• IELTS 6.0 / iBT TOEFL 80 + Top 15~30% ranking = 30% scholarship\n• IELTS 6.0 / iBT TOEFL 80 + Top 5~15% ranking = 50% scholarship\n• IELTS 6.0 / iBT TOEFL 80 + Top 5% ranking = 100% scholarship"
+        "value": "First Semester:\n• IELTS 5.5 / iBT TOEFL 71 = 30% scholarship\n• IELTS 6.5 / iBT TOEFL 80 = 50% scholarship\n• IELTS 7.0 / iBT TOEFL 90 = 70% scholarship\n• IELTS 8.0 / iBT TOEFL 100 = 100% scholarship\n\nFrom 2nd Semester:\n• IELTS 6.5 / iBT TOEFL 80 + Top 15~30% ranking = 30% scholarship\n• IELTS 6.5 / iBT TOEFL 80 + Top 5~15% ranking = 50% scholarship\n• IELTS 6.5 / iBT TOEFL 80 + Top 5% ranking = 100% scholarship"
        }
       ],
       "visa_from_korea": [
@@ -2084,7 +2083,7 @@
    "logo": "assets/logos/korean-bible.png",
    "levels": [
     {
-     "name": "Masters\n(1 day class per week)",
+     "name": "Masters",
      "slug": "masters",
      "categories": [
       "masters"
