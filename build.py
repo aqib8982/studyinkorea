@@ -234,15 +234,6 @@ def socials(site, kind):
 
 
 # ---------------------------------------------------------------- pages
-def ieqas_note(uni):
-    """One line under the name of a university that is not on the official IEQAS list ("not_ieqas" in guides.json)."""
-    n = load_guides().get("not_ieqas", {})
-    if uni["slug"] not in n.get("universities", []):
-        return ""
-    return (f'<p class="ieqn">Not on the official <a href="#ieqas">IEQAS certified list</a> (checked {long_date(n["checked"])}). '
-            'It is not on the visa-restricted list.</p>')
-
-
 def page_university(data, uni):
     tiles = []
     for lv in uni["levels"]:
@@ -252,7 +243,7 @@ def page_university(data, uni):
                      f'{deadline_td(first_deadline(lv), level_intake(data, lv), opens=lv.get("opens"))}<span class="go">View courses</span></a>')
     return (f'<section class="page" id="p-uni-{uni["slug"]}" data-nav="universities"><div class="wrap">'
             f'<nav class="crumb" aria-label="Breadcrumb"><a href="#universities">Universities</a><span>{esc(uni["name"])}</span></nav>'
-            f'<header class="ph">{logo(uni, "lgc")}{city(uni)}<h1>{esc(uni["name"])}</h1>{ieqas_note(uni)}'
+            f'<header class="ph">{logo(uni, "lgc")}{city(uni)}<h1>{esc(uni["name"])}</h1>'
             f'<p class="sub">Choose a degree to see its courses, fees and requirements.</p></header>'
             f'<div class="tiles" data-passed-last>{"".join(tiles)}</div>'
             f'{guide_strip(load_guides(), ["check-a-university", "visa", "cost", "earnings", "language-tests", "dormitory"])}</div></section>')
