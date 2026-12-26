@@ -16,7 +16,7 @@ endobj
 << /Title (Visa documents checklist) /Author (Study In Korea with Muhammad Aqib Khan) >>
 endobj
 6 0 obj
-<< /Length 12592 >>
+<< /Length 12681 >>
 stream
 BT 0.00 Tc 50.00 790.00 Td
 0.757 0.090 0.125 rg
@@ -280,7 +280,11 @@ BT 0.00 Tc 76.00 420.50 Td
 ET
 BT 0.00 Tc 76.00 405.50 Td
 0.059 0.118 0.169 rg
-/F1 11.0 Tf (apostilled) Tj
+/F1 11.0 Tf (IBCC,) Tj
+0.059 0.118 0.169 rg
+/F1 11.0 Tf ( then) Tj
+0.059 0.118 0.169 rg
+/F1 11.0 Tf ( apostilled) Tj
 ET
 0.867 0.890 0.914 RG 0.60 w 76.00 393.50 m 545.28 393.50 l S
 0.047 0.196 0.290 RG 1.00 w 50.00 376.50 12.00 12.00 re S
@@ -548,11 +552,11 @@ xref
 0000000218 00000 n 
 0000000320 00000 n 
 0000000424 00000 n 
-0000013069 00000 n 
-0000013231 00000 n 
-0000013382 00000 n 
+0000013158 00000 n 
+0000013320 00000 n 
+0000013471 00000 n 
 trailer
 << /Size 10 /Root 1 0 R /Info 5 0 R >>
 startxref
-13546
+13635
 %%EOF
