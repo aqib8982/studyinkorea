@@ -24,7 +24,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/css/site.c139523e4e.css">
+<link rel="stylesheet" href="/css/site.65d3aea39e.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S53CW1VTZ5"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());var gaPage=location.origin+'/'+(location.pathname.replace(/^\/|\/$/g,'')||'home');gtag('set',{page_location:gaPage});gtag('config','G-S53CW1VTZ5',{page_location:gaPage});</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.aqibinkorea.com/"},{"@type":"ListItem","position":2,"name":"Universities","item":"https://www.aqibinkorea.com/universities/"},{"@type":"ListItem","position":3,"name":"KAIST (Korea Advanced Institute of Science and Technology)","item":"https://www.aqibinkorea.com/uni-kaist/"},{"@type":"ListItem","position":4,"name":"Bachelors","item":"https://www.aqibinkorea.com/uni-kaist-bachelors/"}]}]}</script>
@@ -408,40 +408,61 @@
   toggle.addEventListener('click', function () { setMenu(!navBar.classList.contains('open')); });
   $('#navlinks a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
 
-  /* ---------- course search: text, location and degree filters ---------- */
-  if (byId('q')) (function () {
-  var state = {city: '', lvl: '', q: ''};
-  var rows = $('.crs'), total = rows.length;
-  var names = $('.crs .pn, .crs .pm');
-  names.forEach(function (n) { n.setAttribute('data-o', n.textContent); });
-  function esc(s) { return s.replace(/[&<>]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]; }); }
-  function apply() {
-    var shown = 0, q = state.q.trim().toLowerCase();
-    rows.forEach(function (row) {
-      var ok = (!state.city || row.getAttribute('data-city') === state.city) &&
-        (!state.lvl || (' ' + row.getAttribute('data-tags') + ' ').indexOf(' ' + state.lvl + ' ') > -1) &&
-        (!q || row.getAttribute('data-t').indexOf(q) > -1);
-      row.classList.toggle('hide', !ok);
-      if (ok) shown++;
+  /* ---------- Courses: search, degree, city and "Open now"; 20 cards at a time ---------- */
+  if (byId('clist')) (function () {
+    var STEP = 20, max = STEP, list = byId('clist'), more = byId('cmore');
+    var q = byId('q'), lvl = byId('lvl'), city = byId('city'), open = byId('opennow');
+    var rows = $('.crsi', list).map(function (li, i) {
+      var date = li.getAttribute('data-date'), opens = li.getAttribute('data-opens');
+      var n = daysLeft(date), o = daysLeft(opens);
+      var kind = n === null ? 3 : n < 0 ? 2 : o !== null && o > 0 ? 1 : 0;  // open, not open yet, passed, no date
+      return {li: li, i: i, kind: kind, key: kind === 1 ? opens : date || '', names: $('.pn, .pm', li).map(function (e) { return {el: e, text: e.textContent}; })};
     });
-    names.forEach(function (n) {
-      var o = n.getAttribute('data-o'), i = q ? o.toLowerCase().indexOf(q) : -1;
-      if (i < 0) n.textContent = o;
-      else n.innerHTML = esc(o.slice(0, i)) + '<mark>' + esc(o.slice(i, i + q.length)) + '</mark>' + esc(o.slice(i + q.length));
+    // the order follows the visitor's date, so it stays right between two builds
+    rows.sort(function (a, b) { return a.kind - b.kind || (a.key < b.key ? -1 : a.key > b.key ? 1 : a.i - b.i); });
+    rows.forEach(function (r) { list.appendChild(r.li); });
+    function mark(n, text) {  // the matched words are highlighted
+      var i = text ? n.text.toLowerCase().indexOf(text) : -1;
+      n.el.textContent = i < 0 ? n.text : n.text.slice(0, i);
+      if (i >= 0) {
+        var m = document.createElement('mark');
+        m.textContent = n.text.slice(i, i + text.length);
+        n.el.appendChild(m);
+        n.el.appendChild(document.createTextNode(n.text.slice(i + text.length)));
+      }
+    }
+    function apply() {
+      var text = q.value.trim().toLowerCase(), only = open.getAttribute('aria-pressed') === 'true';
+      var found = rows.filter(function (r) {
+        var ok = (!city.value || r.li.getAttribute('data-city') === city.value) &&
+          (!lvl.value || (' ' + r.li.getAttribute('data-tags') + ' ').indexOf(' ' + lvl.value + ' ') > -1) &&
+          (!only || r.kind === 0) && (!text || r.li.getAttribute('data-t').indexOf(text) > -1);
+        if (!ok) r.li.hidden = true;
+        return ok;
+      });
+      found.forEach(function (r, i) {
+        r.li.hidden = i >= max;
+        if (i < max) r.names.forEach(function (n) { mark(n, text); });
+      });
+      byId('count').textContent = 'Showing ' + Math.min(max, found.length) + ' of ' + found.length + (found.length === 1 ? ' course' : ' courses');
+      byId('none').classList.toggle('hide', found.length > 0);
+      more.hidden = found.length <= max;
+      more.textContent = 'Show ' + Math.min(STEP, Math.max(found.length - max, 1)) + ' more';
+      return found;
+    }
+    function start() { max = STEP; apply(); }
+    q.addEventListener('input', start);
+    lvl.addEventListener('change', start);
+    city.addEventListener('change', start);
+    open.addEventListener('click', function () { open.setAttribute('aria-pressed', open.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); start(); });
+    more.addEventListener('click', function () {
+      var first = max;
+      max += STEP;
+      var r = apply()[first];
+      if (r) r.li.querySelector('a').focus({preventScroll: true});
     });
-    byId('count').textContent = shown === total ? total + ' courses' : shown + ' of ' + total + ' courses';
-    byId('none').classList.toggle('hide', shown > 0);
-  }
-  function press(row, btn) { $('.chip', row).forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); }); }
-  $('#cityrow .chip').forEach(function (b) {
-    b.addEventListener('click', function () { state.city = b.getAttribute('data-city'); press(b.parentNode, b); apply(); });
-  });
-  $('#lvlrow .chip').forEach(function (b) {
-    b.addEventListener('click', function () { state.lvl = b.getAttribute('data-lvl'); press(b.parentNode, b); apply(); });
-  });
-  $('#cityrow .chip, #lvlrow .chip').forEach(function (b) { if (!b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed', 'false'); });
-  byId('q').addEventListener('input', function (e) { state.q = e.target.value; apply(); });
-  apply();
+    window.addEventListener('pageshow', apply);  // coming back: the browser may have filled the search box again
+    apply();
   })();
 })();
 </script>
