@@ -1,13 +1,13 @@
 <section class="page" id="p-courses" data-nav="courses"><div class="wrap">
-  <header class="ph"><h1>Courses in South Korea</h1><p class="sub">Search by course name, or narrow the list by location and degree. Select a course to see fees, requirements and scholarships.</p></header>
-  <div class="filters">
-    <div class="frow">
-      <input id="q" type="search" placeholder="Search courses, e.g. Artificial Intelligence, Business, Hospitality" aria-label="Search courses" autocomplete="off">
-      <span id="count" aria-live="polite"></span>
-    </div>
-    <div class="frow" id="cityrow"><span class="flabel">Location</span><button type="button" class="chip" data-city="" aria-pressed="true">All</button>{{city_chips}}</div>
-    <div class="frow" id="lvlrow"><span class="flabel">Degree</span><button type="button" class="chip" data-lvl="" aria-pressed="true">All</button><button type="button" class="chip" data-lvl="bachelors">Bachelors</button><button type="button" class="chip" data-lvl="masters">Masters</button><button type="button" class="chip" data-lvl="phd">PhD</button></div>
+  <header class="ph"><h1>Courses in South Korea</h1><p class="sub">Open deadlines are shown first. Fees are for one semester unless the card says annual.</p></header>
+  <div class="cbar" role="search" aria-label="Find a course">
+    <input id="q" type="search" placeholder="Course or university" aria-label="Course or university" autocomplete="off">
+    <select id="lvl" aria-label="Degree"><option value="">Any degree</option><option value="bachelors">Bachelors</option><option value="masters">Masters</option><option value="phd">PhD</option></select>
+    <select id="city" aria-label="City"><option value="">Any city</option>{{city_options}}</select>
+    <button type="button" class="chip" id="opennow" aria-pressed="false">Open now</button>
   </div>
-  <div class="clist" data-passed-last>{{course_rows}}</div>
-  <p id="none" class="hide">No course matches these filters. Clear the search box or choose All.</p>
+  <p id="count" aria-live="polite"></p>
+  <ul class="clist" id="clist">{{course_rows}}</ul>
+  <p id="none" class="hide">No course matches. Clear one filter and try again.</p>
+  <p class="cmore"><button type="button" class="btn" id="cmore" hidden>Show 20 more</button></p>
 </div></section>

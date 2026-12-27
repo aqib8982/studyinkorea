@@ -501,28 +501,33 @@ def fee_summary(p):
     return " / ".join(parts)
 
 
+def course_order(lv):
+    """Open rounds first (nearest deadline), then rounds not open yet, then passed ones. site.js repeats this by the visitor's date."""
+    today, dl, op = datetime.date.today().isoformat(), first_deadline(lv), lv.get("opens")
+    if not dl:
+        return (3, "")
+    return (2, dl) if dl < today else (1, op) if op and op > today else (0, dl)
+
+
 def course_rows(data):
     rows = []
-    for u, lv, p in all_programs(data):
+    for u, lv, p in sorted(all_programs(data), key=lambda x: course_order(x[1])):
         search = " ".join([p["name"] + ("\n" + "\n".join(p["details"]) if p["details"] else ""),
                            u["name"], u["city"], lv["name"]]).lower()
         details = "".join(f'<span class="pm">{esc(d)}</span>' for d in p["details"])
-        dl = first_deadline(lv)
-        rows.append(f'<a class="crs" href="#uni-{u["slug"]}-{lv["slug"]}" data-city="{attr(u["city"])}" '
-                    + (f'data-date="{dl}" ' if dl else "") +
-                    f'data-tags="{" ".join(lv["categories"])}" data-t="{esc(search)}">'
+        dl, op = first_deadline(lv), lv.get("opens")
+        rows.append(f'<li class="crsi" data-city="{attr(u["city"])}" '
+                    + (f'data-date="{dl}" ' if dl else "") + (f'data-opens="{op}" ' if op else "")
+                    + f'data-tags="{" ".join(lv["categories"])}" data-t="{esc(search)}">'
+                    f'<a class="crs" href="#uni-{u["slug"]}-{lv["slug"]}">'
                     f'<span class="c1"><span class="pn">{esc(p["name"])}</span>{details}</span>'
                     f'<span class="c2"><b>{esc(u["name"])}</b>{esc(short_level(lv))} · {esc(u["city"])}</span>'
-                    f'<span class="c3">{esc(fee_summary(p))}</span></a>')
+                    f'<span class="c3">{esc(fee_summary(p))}</span></a></li>')
     return "".join(rows)
 
 
-def city_chips(data):
-    cities = []
-    for u in data["universities"]:
-        if u["city"] not in cities:
-            cities.append(u["city"])
-    return "".join(f'<button type="button" class="chip" data-city="{attr(c)}">{esc(c)}</button>' for c in cities)
+def city_options(data):
+    return "".join(f'<option>{esc(c)}</option>' for c in sorted({u["city"] for u in data["universities"]}))
 
 
 LATEST_ON_PAGE = 6   # newest uploads shown on the Videos page ("Latest videos")
@@ -747,7 +752,7 @@ def build():
             video_cards=video_cards(site, thumbs, tall), socials_lite=socials(site, "lite")),
         tpl("universities.html", uni_tiles="".join(uni_tile(data, u) for u in data["universities"])),
         tpl("degrees.html", degree_tiles=degree_tiles(data)),
-        tpl("courses.html", city_chips=city_chips(data), course_rows=course_rows(data)),
+        tpl("courses.html", city_options=city_options(data), course_rows=course_rows(data)),
     ]
     for u in data["universities"]:
         pages.append(page_university(data, u))
