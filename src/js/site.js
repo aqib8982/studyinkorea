@@ -25,6 +25,17 @@
     el.appendChild(document.createTextNode(' '));
     el.appendChild(flag);
   });
+  // Home, "Next deadlines": the five nearest that have not passed on the visitor's date.
+  var nextShown = 0;
+  $('#nextdl li').forEach(function (li) {
+    var n = daysLeft(li.querySelector('.dl').getAttribute('data-date'));
+    li.hidden = n < 0 || nextShown >= 5;
+    if (!li.hidden) nextShown++;
+    li.classList.toggle('xt', nextShown > 3);  // phones show three
+  });
+  if (byId('nextdl') && !nextShown) {
+    byId('nextdl').innerHTML = '<li class="none">The listed deadlines have passed.</li>';
+  }
   // Dated notices (data-until = last day) disappear once that day has passed.
   $('[data-until]').forEach(function (el) { if (daysLeft(el.getAttribute('data-until')) < 0) el.hidden = true; });
   // "Apply now" boxes: once the deadline on the page has passed, say so and relabel the button.
@@ -67,7 +78,7 @@
 
   /* ---------- reveal on scroll (content stays visible if this cannot run) ---------- */
   var REVEAL = '.band .wrap > h2, .band .wrap > .kick, .band .wrap > .bsub, .band .wrap > .subh, .bhead, .hwc, .hownote, ' +
-    '.steps li, .req, .vcard:not(.short), .shelf, .ctcard, .searchbar, .about .wrap > *, .tiles > .tile, .page > .wrap > .uni, .vid, .card, ' +
+    '.steps li, .req, .vcard:not(.short), .shelf, .ctcard, .searchbar, .about .wrap > *, .tiles > .tile, .ulist, .acc, .page > .wrap > .uni, .vid, .card, ' +
     '.cities > div, .cbox';
   var io = null;
   function revealed(el) {
@@ -113,8 +124,8 @@
   /* ---------- YouTube pop-up: closable, back on the next page (it is in every page file), hidden over the footer ---------- */
   var pop = byId('ytpop');
   byId('ytx').addEventListener('click', function () { pop.classList.add('hide'); });
-  // On phones it waits until the visitor scrolls past the first screen, so it never covers the top buttons.
-  if (window.matchMedia && matchMedia('(max-width: 700px)').matches && window.scrollY < innerHeight * 0.8) {
+  // On phones, and on Home at every size, it waits until the visitor scrolls past the first screen, so it never covers the top buttons.
+  if ((byId('nextdl') || window.matchMedia && matchMedia('(max-width: 700px)').matches) && window.scrollY < innerHeight * 0.8) {
     pop.classList.add('wait');
     var popWait = function () {
       if (window.scrollY < innerHeight * 0.8) return;

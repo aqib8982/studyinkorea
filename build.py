@@ -193,9 +193,9 @@ def home_groups(data):
     for name in intakes(data):
         unis = [u for u in data["universities"] if intakes(data, u["levels"])[-1] == name]
         if unis:
-            tiles = "".join(uni_tile(data, u) for u in unis)
+            tiles = "".join(uni_row(data, u) for u in unis)
             out.append(f'<section class="igroup"><h3 class="subh">{esc(name)} intake</h3>'
-                       f'<div class="tiles ugrid" data-passed-last>{tiles}</div>'
+                       f'<div class="ulist ugrid" data-passed-last>{tiles}</div>'
                        f'<p class="umore"><button type="button" class="btn" hidden>Show all {len(unis)} universities'
                        f'<span class="vh"> for {esc(name)}</span></button></p></section>')
     return "".join(out)
@@ -210,6 +210,39 @@ def uni_tile(data, uni):
             f'<ul class="lvchips" aria-label="Degree levels">{chips}</ul>'
             f'<p class="tm"><b>{plural(len(progs), "course")}</b> including {names_summary(progs)}</p>'
             f'{uni_tile_deadlines(data, uni)}<span class="ubtn">Explore Details</span></a>')
+
+
+def uni_row(data, uni):
+    """Home: one university as a row with the same facts as its card."""
+    progs = [p for lv in uni["levels"] for p in lv["programs"]]
+    chips = "".join(f"<li>{esc(short_level(lv))}</li>" for lv in uni["levels"])
+    badge = f'<p class="natb">{esc(uni.get("kind", "National university"))}</p>' if uni.get("national") else ""
+    return (f'<a class="urow" href="#uni-{uni["slug"]}"><span class="ulogo">{logo(uni)}</span>'
+            f'<div class="umain"><h3>{esc(uni["name"])}</h3>{city(uni)}{badge}</div>'
+            f'<div class="uinfo"><ul class="lvchips" aria-label="Degree levels">{chips}</ul>'
+            f'<p class="tm"><b>{plural(len(progs), "course")}</b> including {names_summary(progs)}</p></div>'
+            f'<div class="udl">{uni_tile_deadlines(data, uni)}</div></a>')
+
+
+def next_deadlines(data, show=5):
+    """Home's first screen: deadlines still ahead, nearest first. site.js drops those that pass."""
+    today, rows = datetime.date.today().isoformat(), {}
+    for u in data["universities"]:
+        for lv in u["levels"]:
+            d = first_deadline(lv)
+            if d and d >= today:
+                r = rows.setdefault((d, u["name"]), [u, [], lv.get("opens")])
+                r[1].append(short_level(lv))
+    out = []
+    for n, ((d, _), (u, levels, opens)) in enumerate(sorted(rows.items(), key=lambda x: x[0])):
+        names = list(dict.fromkeys(levels))
+        href = f'#uni-{u["slug"]}'
+        hide = " hidden" if n >= show else ""
+        xt = ' class="xt"' if n >= 3 else ""
+        out.append(f'<li{xt}{hide}><a href="{href}"><span class="ulogo">{logo(u)}</span><span class="nm"><b>{esc(u["name"])}</b>'
+                   f'<i>{esc(", ".join(names))}</i>{opens_line(opens)}</span>'
+                   f'<span class="dl" data-date="{d}">{nice_date(d)}</span></a></li>')
+    return "".join(out)
 
 
 def degree_tiles(data):
@@ -743,12 +776,10 @@ def build():
     G = load_guides()
     pages = [
         tpl("home.html", **common, finder='<div class="band find"><div class="wrap">' + finder(G) + '</div></div>',
-            mascot_hero=mascot("", 'class="masc hm"',
-                               'role="img" aria-label="A cute blue girl mascot with a pink hair bow waving hello"',
-                               face=(TPL / "partials/mascot-bow.svg").read_text(encoding="utf-8")),
             n_unis=len(data["universities"]), n_courses=n_courses, intake=esc(intakes_text(intakes(data))),
             uni_groups=home_groups(data),
             degree_tiles=degree_tiles(data), portrait=portrait,
+            avatar=A.picture("photos/portrait", "jpg", alt=""), next_deadlines=next_deadlines(data),
             video_cards=video_cards(site, thumbs, tall), socials_lite=socials(site, "lite")),
         tpl("universities.html", uni_tiles="".join(uni_tile(data, u) for u in data["universities"])),
         tpl("degrees.html", degree_tiles=degree_tiles(data)),
