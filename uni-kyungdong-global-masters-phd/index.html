@@ -24,7 +24,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/css/site.65d3aea39e.css">
+<link rel="stylesheet" href="/css/site.07f1a1a5cf.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S53CW1VTZ5"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());var gaPage=location.origin+'/'+(location.pathname.replace(/^\/|\/$/g,'')||'home');gtag('set',{page_location:gaPage});gtag('config','G-S53CW1VTZ5',{page_location:gaPage});</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.aqibinkorea.com/"},{"@type":"ListItem","position":2,"name":"Universities","item":"https://www.aqibinkorea.com/universities/"},{"@type":"ListItem","position":3,"name":"Kyungdong University Global (KDU Global)","item":"https://www.aqibinkorea.com/uni-kyungdong-global/"},{"@type":"ListItem","position":4,"name":"Integrated Masters & PhD / PhD","item":"https://www.aqibinkorea.com/uni-kyungdong-global-masters-phd/"}]}]}</script>
@@ -151,6 +151,17 @@ Visa fee applies</p></dd></div><div class="fact "><dt>Deadline</dt><dd><p class=
     el.appendChild(document.createTextNode(' '));
     el.appendChild(flag);
   });
+  // Home, "Next deadlines": the five nearest that have not passed on the visitor's date.
+  var nextShown = 0;
+  $('#nextdl li').forEach(function (li) {
+    var n = daysLeft(li.querySelector('.dl').getAttribute('data-date'));
+    li.hidden = n < 0 || nextShown >= 5;
+    if (!li.hidden) nextShown++;
+    li.classList.toggle('xt', nextShown > 3);  // phones show three
+  });
+  if (byId('nextdl') && !nextShown) {
+    byId('nextdl').innerHTML = '<li class="none">The listed deadlines have passed.</li>';
+  }
   // Dated notices (data-until = last day) disappear once that day has passed.
   $('[data-until]').forEach(function (el) { if (daysLeft(el.getAttribute('data-until')) < 0) el.hidden = true; });
   // "Apply now" boxes: once the deadline on the page has passed, say so and relabel the button.
@@ -193,7 +204,7 @@ Visa fee applies</p></dd></div><div class="fact "><dt>Deadline</dt><dd><p class=
 
   /* ---------- reveal on scroll (content stays visible if this cannot run) ---------- */
   var REVEAL = '.band .wrap > h2, .band .wrap > .kick, .band .wrap > .bsub, .band .wrap > .subh, .bhead, .hwc, .hownote, ' +
-    '.steps li, .req, .vcard:not(.short), .shelf, .ctcard, .searchbar, .about .wrap > *, .tiles > .tile, .page > .wrap > .uni, .vid, .card, ' +
+    '.steps li, .req, .vcard:not(.short), .shelf, .ctcard, .searchbar, .about .wrap > *, .tiles > .tile, .ulist, .acc, .page > .wrap > .uni, .vid, .card, ' +
     '.cities > div, .cbox';
   var io = null;
   function revealed(el) {
@@ -239,8 +250,8 @@ Visa fee applies</p></dd></div><div class="fact "><dt>Deadline</dt><dd><p class=
   /* ---------- YouTube pop-up: closable, back on the next page (it is in every page file), hidden over the footer ---------- */
   var pop = byId('ytpop');
   byId('ytx').addEventListener('click', function () { pop.classList.add('hide'); });
-  // On phones it waits until the visitor scrolls past the first screen, so it never covers the top buttons.
-  if (window.matchMedia && matchMedia('(max-width: 700px)').matches && window.scrollY < innerHeight * 0.8) {
+  // On phones, and on Home at every size, it waits until the visitor scrolls past the first screen, so it never covers the top buttons.
+  if ((byId('nextdl') || window.matchMedia && matchMedia('(max-width: 700px)').matches) && window.scrollY < innerHeight * 0.8) {
     pop.classList.add('wait');
     var popWait = function () {
       if (window.scrollY < innerHeight * 0.8) return;
