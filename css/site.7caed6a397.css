@@ -258,7 +258,6 @@ html.js .page.on{display:block}
 .ctcard{display:grid;gap:clamp(28px,5vw,64px);border:1px solid var(--line);border-radius:28px;background:var(--paper);padding:clamp(28px,5vw,56px);align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .ctl h2,.ctl .bsub{text-align:left;margin-left:0}
 .ctr{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
-.ctphone{font-family:var(--display);font-size:clamp(26px,3vw,36px);font-weight:700;letter-spacing:-.02em;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1.1}
 .ctr .wabtn{font-size:17px;padding:14px 24px}
 .hwc .hwt{font-size:21px;letter-spacing:-.02em;margin:0 0 8px;color:var(--navy);padding-left:34px;position:relative;line-height:1.2;text-align:left}
 .hwc .hwt::before{content:"";position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--bluetint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.4l3.4 3.4L17 8.6' fill='none' stroke='%230C324A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/24px no-repeat}
@@ -610,8 +609,7 @@ footer.ft .follow a.yt:hover{background:#B00E0E;border-color:#B00E0E}
 .fcolm>b{display:block;font-family:var(--display);font-size:13px;font-weight:600;line-height:20px;letter-spacing:0;color:var(--ink);margin-bottom:8px}
 .fcolm a:not(.wabtn){box-sizing:border-box;display:flex;align-items:center;min-height:32px;min-width:44px;color:var(--muted);text-decoration:none;font-size:14px;line-height:20px}
 .fcolm a:not(.wabtn):hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-/* contact: number and button share one left edge, the button fills the column */
-footer.ft .fphone{display:block;font-size:17px;font-weight:600;line-height:24px;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:0;white-space:nowrap}
+/* contact: the button fills the column (the written number was removed in January 2027) */
 footer.ft .wabtn{box-sizing:border-box;display:flex;justify-content:center;width:100%;height:44px;margin-top:12px;padding:0 16px;font-size:15px;line-height:1;white-space:nowrap}
 /* closing bar: a thin line inside the content width, then the note and the copyright */
 .fbar{margin-top:48px;padding:24px 0 32px;border-top:1px solid var(--line);font-size:12px;line-height:18px;color:var(--muted)}
@@ -624,10 +622,9 @@ footer.ft .wabtn{box-sizing:border-box;display:flex;justify-content:center;width
 @media (max-width:1140px) and (min-width:901px){
   footer.ft .wabtn{font-size:14px;padding:0 12px}
 }
-/* Contact on tablet and computer (owner, 2026-12-23): the number and the WhatsApp button are exactly the same width */
+/* Contact on tablet and computer */
 @media (min-width:601px){
   .fcon{justify-self:start;width:max-content;max-width:100%}
-  footer.ft .fphone{font-size:23px;line-height:30px;letter-spacing:-.01em}
   footer.ft .wabtn{font-size:14px;padding:0 14px}
 }
 @media (max-width:900px) and (min-width:601px){
@@ -1131,6 +1128,38 @@ html:not(.js) .fsearch{display:none}
   #p-korean-university-interview .gtw td:nth-child(3)::before{content:"How to answer: ";font-weight:600;color:var(--ink)}
 }
 #p-korean-university-interview .gtw th{padding-top:12px;padding-bottom:12px}
+
+/* WhatsApp profile form (January 2027) */
+html:has(#waform[open]){overflow:hidden}
+#waform{box-sizing:border-box;width:min(640px,calc(100vw - 32px));max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);margin:auto;padding:0 32px 28px;border:0;border-radius:28px;background:#fff;color:var(--ink);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 24px 80px rgba(15,30,43,.28)}
+#waform::backdrop{background:rgba(15,30,43,.5)}
+.wahd{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -32px;padding:22px 20px 10px 32px;background:#fff}
+.wahd h2{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.02em;text-align:left;color:var(--navy)}
+#wax{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--bluetint);color:var(--navy);font-size:26px;line-height:1;cursor:pointer}
+#wax:hover{background:#E1EBF2}
+.wasub{margin:0 0 20px;font-size:16px;line-height:1.5;color:var(--muted)}
+.wagrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.wf.wide{grid-column:1/-1}
+.wf[hidden]{display:none}
+.wf label{display:block;margin:0 0 6px;font-size:14px;font-weight:600;line-height:20px;color:var(--ink)}
+.wf label span{font-weight:400;color:var(--muted)}
+.wf :is(input,select,textarea){box-sizing:border-box;display:block;width:100%;min-height:48px;margin:0;padding:11px 14px;border:1px solid #8795A1;border-radius:12px;background-color:#fff;color:var(--ink);font:400 16px/1.5 var(--body)}
+.wf select{appearance:none;-webkit-appearance:none;padding-right:38px;text-overflow:ellipsis;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23586675' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 14px center/12px no-repeat}
+.wf textarea{resize:vertical}
+.wf ::placeholder{color:var(--muted);opacity:1}
+.wf :is(input,select,textarea):focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.wf [aria-invalid]{border-color:var(--red)}
+.wferr{margin:6px 0 0;font-size:14px;line-height:1.4;color:var(--red)}
+#wamsg{margin:16px 0 0;font-size:15px;font-weight:600;line-height:1.5;color:var(--navy)}
+#wamsg:empty{display:none}
+#wago{width:100%;justify-content:center;min-height:52px;margin-top:20px;border:0;font-family:var(--body);font-size:17px;cursor:pointer}
+.wanote{margin:12px 0 0;font-size:14px;line-height:1.5;text-align:center;color:var(--muted)}
+@media (max-width:600px){
+  #waform{width:100%;max-width:100%;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);margin:auto 0 0;padding:0 18px 24px;border-radius:24px 24px 0 0}
+  .wahd{margin:0 -18px;padding:16px 14px 8px 18px}
+  .wahd h2{font-size:22px}
+  .wagrid{grid-template-columns:minmax(0,1fr);gap:14px}
+}
 
 /* university logos (generated from data/programs.json) */
 .lg-tongmyong{aspect-ratio:420/128;background-image:url(../assets/logos/tongmyong.b8edf452bd.png);background-image:image-set(url(../assets/logos/tongmyong.698d48471f.webp) type("image/webp"),url(../assets/logos/tongmyong.b8edf452bd.png) type("image/png"))}
