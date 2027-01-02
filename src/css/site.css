@@ -1106,3 +1106,17 @@ html:not(.js) .fsearch{display:none}
 .acc summary::after{transform:translateY(-2px)}
 @media (min-width:1001px){#p-home .fg p{min-height:3em;line-height:1.5}}
 @media (max-width:760px){#p-home .req{padding:18px}#p-home .req b{font-size:20px}}
+
+/* Interview guide (January 2027): on phones each part of the table becomes its own block */
+@media (max-width:600px){
+  #p-korean-university-interview .gtw table{min-width:0}
+  #p-korean-university-interview .gtw thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #p-korean-university-interview .gtw :is(table,tbody,tr,td){display:block}
+  #p-korean-university-interview .gtw td{border:0;padding:0 16px 12px}
+  #p-korean-university-interview .gtw tr{border-bottom:1px solid var(--line);padding:16px 0 4px}
+  #p-korean-university-interview .gtw tr:last-child{border-bottom:0}
+  #p-korean-university-interview .gtw td:first-child{font-weight:700;color:var(--ink);padding-bottom:6px}
+  #p-korean-university-interview .gtw td:nth-child(2)::before{content:"Questions: ";font-weight:600;color:var(--ink)}
+  #p-korean-university-interview .gtw td:nth-child(3)::before{content:"How to answer: ";font-weight:600;color:var(--ink)}
+}
+#p-korean-university-interview .gtw th{padding-top:12px;padding-bottom:12px}

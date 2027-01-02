@@ -459,7 +459,8 @@
     "cost",
     "language-tests",
     "korea-visa-status-check",
-    "korea-visa-refusal"
+    "korea-visa-refusal",
+    "korean-university-interview"
    ],
    "h1": "Korea Student Visa Documents from Pakistan",
    "notice": "march-2027"
@@ -618,7 +619,78 @@
     "visa-documents",
     "korea-visa-status-check",
     "tb-test",
-    "visa"
+    "visa",
+    "korean-university-interview"
+   ]
+  },
+  {
+   "slug": "korean-university-interview",
+   "group": "visa",
+   "chip": "Interview",
+   "title": "Korean university interview",
+   "h1": "Korean University Interview: Questions and How to Prepare",
+   "sub": "The 4 parts to prepare, in simple words.",
+   "keywords": "interview university admission embassy questions answers prepare introduction introduce yourself future plan sponsor financial program",
+   "checked": "2027-01-02",
+   "quick": "<p>Prepare four parts: <b>your introduction, your program and university, your future plan, and who pays for your studies</b>. Answer only what is asked, and keep it to the point. Not every university holds an interview; some decide on documents only.</p>",
+   "sections": [
+    {
+     "h": "The 4 parts and their questions",
+     "html": "<div class=\"gtw\"><table><thead><tr><th>Part</th><th>Questions to prepare</th><th>How to answer</th></tr></thead><tbody><tr><td>1. Introduction</td><td>Introduce yourself. What is your name? Where are you from?</td><td>If they say \"introduce yourself\", give 4 to 5 lines. If they ask only your name or city, give only that</td></tr><tr><td>2. Program and university</td><td>Which program did you apply for? Why this program? Why this university? What makes it different from others?</td><td>Know the full name of your program, and the name and city of your university. Give your own reason</td></tr><tr><td>3. Future plan</td><td>What are your plans after graduation? Will you stay in Korea or go back?</td><td>Explain your goal clearly. This is the most important part, so prepare it well</td></tr><tr><td>4. Financial capability</td><td>Who is your sponsor? What does your sponsor do? How will they support you?</td><td>Know your sponsor's work, and how your fees and living costs will be paid</td></tr></tbody></table></div>"
+    },
+    {
+     "h": "Make your future plan realistic",
+     "html": "<ul><li>If you want to work in a company, know the company and what it does.</li><li>If you want to start a business, know which business and how you will start it.</li><li>Do not give a plan you cannot explain. For example, if you say \"I will open a car manufacturing business\", expect to be asked where such a large investment will come from.</li></ul>"
+    },
+    {
+     "h": "How to prepare",
+     "html": "<p>Take a notebook and write your own answers to these:</p><ol><li>What is the full name of my program, and why did I choose it?</li><li>What is the name of my university, where is it, and why did I choose it?</li><li>What will I do after graduation?</li><li>Who is my sponsor, and what do they do?</li></ol><p>Then read your own application again, even if someone else filled it in. Your answers must match it. If the application says Hotel Management and you talk about International Business, the interviewer will see the difference.</p><p>Answer honestly, do not exaggerate, and do not panic. These are basic questions.</p>"
+    },
+    {
+     "h": "Does every university hold an interview?",
+     "html": "<p>It depends on the university's requirements. Some universities interview every applicant who passes the document check, some call only selected students, and some decide on documents only. <b>Read the admission guideline of your university</b> and look for the \"selection\" or \"evaluation\" part. Look there for whether there is an interview and how it is held.</p><p>Check your email often after you apply, including the spam folder. Korea is 4 hours ahead of Pakistan, so confirm the time.</p><p><a href=\"#universities\">Find your university and its admission guideline</a></p>"
+    },
+    {
+     "h": "Questions at the embassy (Bachelor's students)",
+     "html": "<p>This is separate from the university interview. When you submit your visa application at the embassy, you may be asked questions, or you may not. It depends on your behaviour and attitude there, and on how you answer the first question.</p><p>Be ready for these four:</p><ol><li>Why do you want to go to Korea?</li><li>What is the name of your program?</li><li>What is the name of your university?</li><li>Who is your sponsor?</li></ol><p>Be polite and calm, and answer to the point. Say clearly that you are going to study. If your first answer is clear, you can expect fewer questions after it.</p><p>A good interview does not guarantee admission or a visa.</p>"
+    }
+   ],
+   "video": "UijM9xXCSWo",
+   "sources": [
+    {
+     "name": "Aqib in Korea: Korea University Interview, 4 Parts They Always Ask (video)",
+     "url": "https://www.youtube.com/shorts/UijM9xXCSWo"
+    },
+    {
+     "name": "Aqib in Korea: Korea Bachelor's Visa, Before You Apply (video)",
+     "url": "https://www.youtube.com/shorts/FEoWKnIyDxA"
+    },
+    {
+     "name": "Aqib in Korea: He Applied for the Wrong Program Without Knowing (video)",
+     "url": "https://www.youtube.com/shorts/Uk_DQYVWsfA"
+    },
+    {
+     "name": "UNIST: admission guide, Fall 2027 (PDF)",
+     "url": "https://admu-intl.unist.ac.kr/admission-eng/admissions/admissions.do?mode=download&articleNo=306812&attachNo=591437"
+    },
+    {
+     "name": "KAIST: admissions guide for 2027 (PDF)",
+     "url": "https://admission.kaist.ac.kr/wz/api/common/files/view/intl-undergraduate/pdf/Admissions_Guide_for_2027_admission.pdf"
+    },
+    {
+     "name": "GIST: undergraduate admission guideline, Fall 2027 (PDF)",
+     "url": "https://www.gist.ac.kr/iuadm/img/sub02/2027_Fall_Undergraduate_Admission_Guideline_Final.pdf"
+    },
+    {
+     "name": "Gachon University: admission guide, Spring 2027 (PDF)",
+     "url": "https://www.gachon.ac.kr/bbs/intl/1948/156237/download.do"
+    }
+   ],
+   "uni_link": true,
+   "related": [
+    "visa-documents",
+    "korea-visa-refusal",
+    "korea-visa-status-check"
    ]
   }
  ],

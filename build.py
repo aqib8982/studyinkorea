@@ -825,8 +825,8 @@ def build():
         assert re.fullmatch(r"G-[A-Z0-9]{4,20}", ga), f"data/site.json ga_id looks wrong: {ga}"
         head_links += (f'\n<script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script>\n'
                        "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}"
-                       "gtag('js',new Date());var gaPage=location.origin+'/'+(location.pathname.replace(/^\\/|\\/$/g,'')||'home');gtag('set',{page_location:gaPage});"
-                       f"gtag('config','{ga}',{{page_location:gaPage}});</script>")
+                       "gtag('js',new Date());"
+                       f"gtag('config','{ga}');</script>")
     qidx = f'<script type="application/json" id="qidx">{search_index(data, site, G)}</script>'
     layout = tpl("layout.html", **common,
                  site_url=SITE_URL, icon_links=icon_links,

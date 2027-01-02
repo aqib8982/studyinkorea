@@ -161,12 +161,8 @@
       else a.removeAttribute('aria-current');
     });
     reveal();
-    // Google's tag sends one page view of "/" when a visit starts ("visits started"); this one counts the page itself,
-    // as /<address> (e.g. /uni-kaist-masters, Home = /home), the same paths the reports used before 2026-12-22.
-    var name = page.id.replace(/^p-/, ''), h1 = page.querySelector('h1'), crumb = page.querySelectorAll('.crumb a, .crumb span');
-    var title = name === 'home' ? 'Home' : crumb.length ? [].map.call(crumb, function (c) { return c.textContent.trim(); }).join(' > ') : (h1 ? h1.textContent.trim() : name);
-    try { if (window.gtag) window.gtag('set', {page_location: location.origin + '/' + name, page_title: title}); } catch (e) {}
-    track('page_view');
+    // The page view itself is sent by Google's tag in the head (build.py), once per page. Do not send another one here,
+    // and do not change page_location or page_title here: that made every view count twice (fixed January 2027).
   })();
   /* ---------- Home search: guides, universities, degrees, courses, videos and pages ---------- */
   (function () {
