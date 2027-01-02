@@ -24,9 +24,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/css/site.07f1a1a5cf.css">
+<link rel="stylesheet" href="/css/site.f2e83ca4b5.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S53CW1VTZ5"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());var gaPage=location.origin+'/'+(location.pathname.replace(/^\/|\/$/g,'')||'home');gtag('set',{page_location:gaPage});gtag('config','G-S53CW1VTZ5',{page_location:gaPage});</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-S53CW1VTZ5');</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.aqibinkorea.com/"},{"@type":"ListItem","position":2,"name":"Universities","item":"https://www.aqibinkorea.com/universities/"},{"@type":"ListItem","position":3,"name":"Woosong University","item":"https://www.aqibinkorea.com/uni-woosung/"}]}]}</script>
 </head>
 <body>
@@ -268,12 +268,8 @@
       else a.removeAttribute('aria-current');
     });
     reveal();
-    // Google's tag sends one page view of "/" when a visit starts ("visits started"); this one counts the page itself,
-    // as /<address> (e.g. /uni-kaist-masters, Home = /home), the same paths the reports used before 2026-12-22.
-    var name = page.id.replace(/^p-/, ''), h1 = page.querySelector('h1'), crumb = page.querySelectorAll('.crumb a, .crumb span');
-    var title = name === 'home' ? 'Home' : crumb.length ? [].map.call(crumb, function (c) { return c.textContent.trim(); }).join(' > ') : (h1 ? h1.textContent.trim() : name);
-    try { if (window.gtag) window.gtag('set', {page_location: location.origin + '/' + name, page_title: title}); } catch (e) {}
-    track('page_view');
+    // The page view itself is sent by Google's tag in the head (build.py), once per page. Do not send another one here,
+    // and do not change page_location or page_title here: that made every view count twice (fixed January 2027).
   })();
   /* ---------- Home search: guides, universities, degrees, courses, videos and pages ---------- */
   (function () {
