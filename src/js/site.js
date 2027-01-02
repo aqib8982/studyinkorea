@@ -152,6 +152,83 @@
     else if (a.closest('.follow, .socbtns') || a.id === 'ytgo' || a.closest('#ytpop')) track('follow_click', {page: where, channel: label});
   }, true);
 
+  /* ---------- WhatsApp profile form: every WhatsApp button opens it; without scripts the button opens plain WhatsApp ----------
+     Privacy: the filled address must never sit in a link (Google Analytics records clicked outside links), and the
+     fields have no name attribute, so nothing typed can end up in an address of this site or in an event. */
+  (function () {
+    var dlg = byId('waform'), form = byId('wafm'), plain = '', from = '', counted = false;
+    if (!dlg || !dlg.showModal) return;
+    var val = function (id) { return byId(id).value.replace(/\s+/g, ' ').trim(); };
+    function option(text, before) { var o = document.createElement('option'); o.textContent = text; before.parentNode.insertBefore(o, before); }
+    var y = now.getFullYear(), i, notSure = byId('wa-intake').lastElementChild, years = byId('wa-year');
+    for (i = y; i > y - 20; i--) { var o = document.createElement('option'); o.textContent = i; years.appendChild(o); }
+    years.appendChild(document.createElement('option')).textContent = 'Before ' + (y - 19);
+    // the next three intakes; one drops off once its month has started
+    for (i = 0; i < 6 && byId('wa-intake').options.length < 5; i++) {
+      var m = i % 2 ? 8 : 2, yy = y + (i >> 1);
+      if (new Date(yy, m, 1) > today) option((m === 2 ? 'March ' : 'September ') + yy, notSure);
+    }
+    // on a university page, that university is already chosen (the longest matching address wins)
+    var here = (document.querySelector('.page.on') || {id: ''}).id.replace(/^p-/, '') + '-', best = null;
+    $('option[data-u]', dlg).forEach(function (o) {
+      var u = 'uni-' + o.getAttribute('data-u') + '-';
+      if (here.indexOf(u) === 0 && (!best || u.length > best[0])) best = [u.length, o];
+    });
+    if (best) best[1].selected = true;
+
+    function score() {
+      var o = byId('wa-test').selectedOptions[0], on = !!(o && o.hasAttribute('data-score'));
+      byId('wa-scorebox').hidden = !on;
+      return on;
+    }
+    function mark(id, text) {
+      var el = byId(id), e = byId(id + '-e');
+      e.textContent = text; e.hidden = !text;
+      if (text) { el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', id + '-e'); }
+      else { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); }
+    }
+    byId('wa-test').addEventListener('change', function () { byId('wa-score').value = ''; mark('wa-score', ''); score(); });
+    form.addEventListener('input', function (e) {
+      if (byId(e.target.id + '-e') && e.target.value.trim()) mark(e.target.id, '');
+      byId('wamsg').textContent = '';
+    });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[href*="//wa.me/"]') : null;
+      if (!a) return;
+      e.preventDefault();
+      plain = a.href; from = pageName(a);
+      score();
+      dlg.showModal();
+      dlg.scrollTop = 0;
+    });
+    byId('wax').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('mousedown', function (e) { if (e.target === dlg) dlg.close(); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var need = [['wa-name', 'Please write your full name.'], ['wa-qual', 'Please choose your qualification.'],
+        ['wa-year', 'Please choose a year.'], ['wa-grade', 'Please write your grades.'], ['wa-test', 'Please choose one.'],
+        ['wa-score', 'Please write your score.'], ['wa-uni', 'Please choose a university, or "Not sure yet".'],
+        ['wa-intake', 'Please choose an intake, or "Not sure yet".'], ['wa-prog', 'Please write the program you want.']];
+      var scored = score(), first = null;
+      need.forEach(function (n) {
+        var missing = !val(n[0]) && (n[0] !== 'wa-score' || scored);
+        mark(n[0], missing ? n[1] : '');
+        if (missing && !first) first = byId(n[0]);
+      });
+      if (first) { byId('wamsg').textContent = 'Please complete the fields marked in red.'; first.focus(); return; }
+      var q = byId('wa-q').value.trim(), text = ['Assalom o Alaikum, I need guidance about studying in Korea.',
+        'Full name: ' + val('wa-name'), 'Highest qualification: ' + val('wa-qual'), 'Year of graduation: ' + val('wa-year'),
+        'Grades: ' + val('wa-grade'), 'English test: ' + val('wa-test') + (scored ? ' ' + val('wa-score') : ''),
+        'Preferred university: ' + val('wa-uni'), 'Intended program: ' + val('wa-prog'), 'Intended intake: ' + val('wa-intake')]
+        .concat(q ? ['My question: ' + q] : []).join('\n').replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])/g, '');
+      var url = plain + '?text=' + encodeURIComponent(text);
+      if (!counted) { counted = true; track('whatsapp_form_complete', {page: from}); }  // never any form content
+      byId('wamsg').textContent = 'Now press Send in WhatsApp. If WhatsApp did not open, press the button again.';
+      var w = window.open(url, '_blank');  // straight from the press, so phones do not block it
+      if (w) { try { w.opener = null; } catch (err) {} } else location.href = url;
+    });
+  })();
+
   /* ---------- this page: each page is its own file at its own address (/uni-sejong-masters/) ---------- */
   var page = document.querySelector('.page.on') || byId('p-home');
   (function () {

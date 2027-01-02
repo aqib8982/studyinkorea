@@ -768,8 +768,6 @@ def build():
     common = {
         "bank_note": esc(site["bank_note"]),
         "kuac_note": esc(site["kuac_note"]),
-        "phone": esc(site["phone"]),
-        "phone_tel": "+" + re.sub(r"\D", "", site["phone"]),
         "whatsapp": attr(site["whatsapp"]),
         "youtube": attr(site["socials"]["youtube"]["url"]),
     }
@@ -835,6 +833,7 @@ def build():
                  mascot_pop=mascot("p", 'class="pmasc"', 'aria-hidden="true"',
                                    neck=(TPL / "partials/mascot-bowtie.svg").read_text(encoding="utf-8")),
                  socials_footer=socials(site, "lite"),
+                 wa_unis="".join(f'<option data-u="{attr(u["slug"])}">{esc(u["name"])}</option>' for u in data["universities"]),
                  ga_note=(" This website counts visits and clicks with Google Analytics." if ga else ""),
                  designer=(f'<a href="{attr(site["designer_url"])}">Muhammad Aqib Khan</a>'
                            if site.get("designer_url") else "Muhammad Aqib Khan"),

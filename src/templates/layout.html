@@ -76,7 +76,6 @@
     </div>
     <div class="fcolm fcon">
       <b>Contact</b>
-      <span class="fphone">{{phone}}</span>
       <a class="wabtn" href="{{whatsapp}}">Message me on WhatsApp</a>
     </div>
   </div>
@@ -85,6 +84,28 @@
     <p class="fcopy">&copy; <span id="fyear">2026</span> Study In Korea with Muhammad Aqib Khan. <span class="fnw">All Rights Reserved.</span> <span class="fsep" aria-hidden="true">|</span> <span class="fdes">Designed by {{designer}}</span></p>
   </div>
 </div></footer>
+
+<dialog id="waform" aria-labelledby="wah"><div data-nosnippet>
+  <div class="wahd"><h2 id="wah">Tell me about yourself first</h2><button type="button" id="wax" aria-label="Close">&times;</button></div>
+  <p class="wasub">This helps me give you the right answer. It takes about one minute.</p>
+  <form id="wafm" novalidate>
+    <div class="wagrid">
+    <div class="wf wide"><label for="wa-name">Full name</label><input id="wa-name" type="text" dir="auto" maxlength="80" autocomplete="name"><p class="wferr" id="wa-name-e" hidden></p></div>
+    <div class="wf"><label for="wa-qual">Highest qualification</label><select id="wa-qual"><option value="">Choose</option><option>Matric / O-Level</option><option>Intermediate / A-Level</option><option>Bachelor's</option><option>Master's</option><option>Other</option></select><p class="wferr" id="wa-qual-e" hidden></p></div>
+    <div class="wf"><label for="wa-year">Year of graduation</label><select id="wa-year"><option value="">Choose</option><option>Still studying</option></select><p class="wferr" id="wa-year-e" hidden></p></div>
+    <div class="wf"><label for="wa-grade">Grades (CGPA or percentage)</label><input id="wa-grade" type="text" dir="auto" maxlength="80" autocomplete="off" placeholder="For example 3.2/4.0 or 75%"><p class="wferr" id="wa-grade-e" hidden></p></div>
+    <div class="wf"><label for="wa-test">English test</label><select id="wa-test"><option value="">Choose</option><option data-score>IELTS</option><option data-score>TOEFL</option><option data-score>PTE</option><option data-score>Duolingo</option><option>English proficiency certificate</option><option>Booked, not taken yet</option><option>None yet</option></select><p class="wferr" id="wa-test-e" hidden></p></div>
+    <div class="wf wide" id="wa-scorebox" hidden><label for="wa-score">Test score</label><input id="wa-score" type="text" dir="auto" maxlength="80" autocomplete="off" placeholder="For example 6.5"><p class="wferr" id="wa-score-e" hidden></p></div>
+    <div class="wf"><label for="wa-uni">Preferred university</label><select id="wa-uni"><option value="">Choose</option>{{wa_unis}}<option>Not sure yet</option><option>Other</option></select><p class="wferr" id="wa-uni-e" hidden></p></div>
+    <div class="wf"><label for="wa-intake">Intended intake</label><select id="wa-intake"><option value="">Choose</option><option>Not sure yet</option></select><p class="wferr" id="wa-intake-e" hidden></p></div>
+    <div class="wf wide"><label for="wa-prog">Intended program</label><input id="wa-prog" type="text" dir="auto" maxlength="80" autocomplete="off" placeholder="For example Master's in Computer Science"><p class="wferr" id="wa-prog-e" hidden></p></div>
+    <div class="wf wide"><label for="wa-q">What do you want to know? <span>(optional)</span></label><textarea id="wa-q" dir="auto" rows="3" maxlength="600"></textarea></div>
+    </div>
+    <p id="wamsg" role="status"></p>
+    <button type="submit" class="wabtn" id="wago">Continue to WhatsApp</button>
+    <p class="wanote">Your details go only into your WhatsApp message. This website does not save them.</p>
+  </form>
+</div></dialog>
 
 <script>{{script}}</script>
 </body>
